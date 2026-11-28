@@ -1,3 +1,5 @@
+## [4.1.2-dev.2](https://github.com/PocketMiner82/SongGuess/compare/4.1.2-dev.1...4.1.2-dev.2) (2026-11-28)
+
 ## [4.1.2-dev.1](https://github.com/PocketMiner82/SongGuess/compare/4.1.1...4.1.2-dev.1) (2026-11-28)
 
 
