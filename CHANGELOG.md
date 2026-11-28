@@ -1,3 +1,10 @@
+## [4.1.2-dev.1](https://github.com/PocketMiner82/SongGuess/compare/4.1.1...4.1.2-dev.1) (2026-11-28)
+
+
+### Bug Fixes
+
+* refactor complicated build system in favor of vite + react router v8 ([24fd6c2](https://github.com/PocketMiner82/SongGuess/commit/24fd6c2145ead3592286d6903961a844dbb56030))
+
 ## [4.1.1](https://github.com/PocketMiner82/SongGuess/compare/4.1.0...4.1.1) (2026-11-22)
 
 
