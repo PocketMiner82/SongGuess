@@ -2055,7 +2055,7 @@
 * **PlayerListEntry:** empty string instead of bool ([1f4ec01](https://github.com/PocketMiner82/SongGuess/commit/1f4ec01afe03ed9f09005a0ba04074b7ba665114))
 * **PlaylistListEntry:** only show delete button for host ([67e08bd](https://github.com/PocketMiner82/SongGuess/commit/67e08bdd7d4a9d097e5544dd9413d063a5c82198))
 * reset remaining songs when returning to lobby ([f6fb218](https://github.com/PocketMiner82/SongGuess/commit/f6fb218f729ab8d8e5b9ee02b1cb5fa8c555db68))
-* **room.tsx:** set profile for artists to foreground color ([3ecde61](https://github.com/PocketMiner82/SongGuess/commit/3ecde61b31a6e5c96f9b071f4264fbf0ea40062b))
+* **RoomPage.tsx:** set profile for artists to foreground color ([3ecde61](https://github.com/PocketMiner82/SongGuess/commit/3ecde61b31a6e5c96f9b071f4264fbf0ea40062b))
 * **RoomMessageSchema:** forgot to put "other" inside z.literal() ([f1de63f](https://github.com/PocketMiner82/SongGuess/commit/f1de63fad901d6b90ffd1c1093abacafc088259c))
 * **RoomSharedSchemas:** regexes were wrong ([c2e7e2f](https://github.com/PocketMiner82/SongGuess/commit/c2e7e2f7f61c77fbdfe4d428dcd065c2bebc2f81))
 * **room:** wrong var assignment for itunes search ([a5374d6](https://github.com/PocketMiner82/SongGuess/commit/a5374d67992acd433ca111126aac0a6fb3e59de6))
@@ -2380,7 +2380,7 @@
 
 ### Bug Fixes
 
-* **room.tsx:** set profile for artists to foreground color ([3ecde61](https://github.com/PocketMiner82/SongGuess/commit/3ecde61b31a6e5c96f9b071f4264fbf0ea40062b))
+* **RoomPage.tsx:** set profile for artists to foreground color ([3ecde61](https://github.com/PocketMiner82/SongGuess/commit/3ecde61b31a6e5c96f9b071f4264fbf0ea40062b))
 
 # [2.0.0-dev.29](https://github.com/PocketMiner82/SongGuess/compare/2.0.0-dev.28...2.0.0-dev.29) (2025-12-11)
 

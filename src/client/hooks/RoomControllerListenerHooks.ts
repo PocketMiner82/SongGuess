@@ -5,7 +5,7 @@ import { useCallback, useEffect } from "react";
 
 /**
  * A callback function that receives the RoomController instance when its state changes and returns a boolean
- * to indicate whether the update should trigger a component update, therefore also making new controller accissible.
+ * to indicate whether the update should trigger a component update, therefore also making new controller accessible.
  */
 export type ListenerCallback = (msg: ServerMessage | null) => boolean | void;
 

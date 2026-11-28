@@ -3,7 +3,6 @@ import Papa from "papaparse";
 import * as React from "react";
 import { useRef, useState } from "react";
 import { CookieConsent } from "react-cookie-consent";
-import { createRoot } from "react-dom/client";
 import { toast } from "react-toastify";
 import {
   downloadFile,
@@ -13,7 +12,6 @@ import {
   safeSearch,
 } from "../shared/Utils";
 import { Button } from "./components/Button";
-import { ToastDisplay } from "./components/ToastDisplay";
 import { TopBar } from "./components/TopBar";
 
 
@@ -289,7 +287,7 @@ function ImportCSV() {
  * Main application component for transferring playlists to SongGuess.
  * Renders the UI with instructions and CSV import functionality.
  */
-export function App() {
+export function TransferPlaylistPage() {
   return (
     <div className="flex flex-col h-screen">
       <CookieConsent location="top" buttonText="I understand" overlay overlayClasses="bg-black/90!">
@@ -386,10 +384,6 @@ export function App() {
           </div>
         </div>
       </main>
-
-      <ToastDisplay />
     </div>
   );
 }
-
-createRoot(document.getElementById("app")!).render(<App />);

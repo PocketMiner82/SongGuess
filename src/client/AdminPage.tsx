@@ -4,14 +4,12 @@ import type { ServerMessage, TransferHostMessage } from "../types/MessageTypes";
 import usePartySocket from "partysocket/react";
 import * as React from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { CookiesProvider, useCookies } from "react-cookie";
-import { createRoot } from "react-dom/client";
+import { useCookies } from "react-cookie";
 import { toast } from "react-toastify";
 import z, { uuidv4 } from "zod";
 import { ServerMessageSchema } from "../schemas/MessageSchemas";
 import { CLOSE_CODE_ACCESS_DENIED } from "../shared/ConfigConstants";
 import { Button } from "./components/Button";
-import { ToastDisplay } from "./components/ToastDisplay";
 import { TopBar } from "./components/TopBar";
 
 
@@ -350,24 +348,16 @@ function AuthenticatedApp({ auth }: { auth: AuthData }) {
   );
 }
 
-export function App() {
+export function AdminPage() {
   const [auth, setAuth] = useState<AuthData | null>(null);
 
-  if (!auth) {
-    return <AuthForm onAuth={data => setAuth(data)} />;
-  }
-
-  return <AuthenticatedApp auth={auth} />;
+  return (
+    <>
+      {
+        auth
+          ? <AuthenticatedApp auth={auth} />
+          : <AuthForm onAuth={data => setAuth(data)} />
+      }
+    </>
+  );
 }
-
-createRoot(document.getElementById("app")!).render(
-  <CookiesProvider defaultSetOptions={{
-    path: "/",
-    maxAge: 60 * 60 * 24 * 365,
-    sameSite: "lax",
-  }}
-  >
-    <App />
-    <ToastDisplay />
-  </CookiesProvider>,
-);

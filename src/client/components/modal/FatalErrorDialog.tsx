@@ -1,4 +1,6 @@
 import { useCallback } from "react";
+import { useModalWindow } from "react-modal-global";
+import { useNavigate } from "react-router";
 import { Button } from "../Button";
 import { ModalContent } from "./ModalContent";
 
@@ -13,6 +15,8 @@ interface FatalErrorDialogProps {
  * or return to the main page. Used for unrecoverable errors.
  */
 export function FatalErrorDialog({ error, forceGet }: FatalErrorDialogProps) {
+  const modal = useModalWindow();
+  const navigate = useNavigate();
   const reloadWindow = useCallback(() => {
     try {
       // @ts-expect-error - reload(forceGet) is deprecated but still works
@@ -30,7 +34,14 @@ export function FatalErrorDialog({ error, forceGet }: FatalErrorDialogProps) {
           <span className="material-symbols-outlined mr-2">refresh</span>
           Reload page
         </Button>
-        <Button onClick={() => window.location.href = "/"} variant="secondary" className="w-full">
+        <Button
+          onClick={() => {
+            navigate("/");
+            modal.close();
+          }}
+          variant="secondary"
+          className="w-full"
+        >
           <span className="material-symbols-outlined mr-2">home</span>
           Back to main page
         </Button>

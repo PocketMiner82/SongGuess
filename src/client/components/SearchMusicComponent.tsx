@@ -1,6 +1,6 @@
 import type { Playlist } from "../../types/MessageTypes";
 import type { AudioPlayer } from "../hooks/audio/AudioPlayerHook";
-import type { PlayerPickSongDialogProps } from "./modal/audio/PlayerPickSongDialog";
+import type { PlayerPickSongDialogProps } from "./modal/audio/PlayerPickSongDialogProps.ts";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useModalWindow } from "react-modal-global";
 import { albumRegex, artistRegex, songRegex } from "../../schemas/ValidationRegexes";

@@ -1,4 +1,7 @@
 import type { SearchMusicComponentProps } from "../SearchMusicComponent";
+import { useEffect } from "react";
+import { useModalWindow } from "react-modal-global";
+import { useNullableControllerContext } from "../../hooks/RoomControllerHooks";
 import { SearchMusicComponent } from "../SearchMusicComponent";
 import { ModalContent } from "./ModalContent";
 
@@ -12,6 +15,21 @@ export function SearchMusicDialog({
   onPlaylistSelected,
   onSuccess,
 }: SearchMusicComponentProps) {
+  const controller = useNullableControllerContext();
+  const modal = useModalWindow();
+
+  useEffect(() => {
+    if (!controller) {
+      console.warn("Cannot use hook useControllerContext outside RoomProvider. "
+        + "Ignoring and closing SearchMusicDialog...");
+      modal.close();
+    }
+  }, [controller, modal]);
+
+  if (!controller) {
+    return null;
+  }
+
   return (
     <ModalContent title={playerPicksMode ? "Search Songs" : "Search Apple Music"} maxWidth="full">
       <SearchMusicComponent

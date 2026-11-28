@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { useRef } from "react";
+import { Link } from "react-router";
 import { version } from "../../../package.json";
 import { Button } from "./Button";
 
@@ -69,12 +70,12 @@ export function TopBar({
 
         </div>
 
-        <a
-          href="/"
+        <Link
+          to="/"
           className="flex-1 text-center cursor-pointer focus-visible:ring-2 focus-visible:ring-secondary rounded"
         >
           <span className="text-2xl font-bold text-default">SongGuess</span>
-        </a>
+        </Link>
 
         <div className="flex-1 flex justify-end">
           {children}

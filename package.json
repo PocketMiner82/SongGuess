@@ -5,14 +5,14 @@
   "private": true,
   "scripts": {
     "postinstall": "npm run typegen",
-    "dev": "wrangler dev --env localdev",
-    "deploy": "wrangler deploy",
-    "deploy:dev": "wrangler deploy --env dev",
-    "clean": "rm -rf public/dist",
-    "build": "node build-html.js && postcss ./src/client/global.css -o ./public/dist/global.css && esbuild src/client/*.tsx --bundle --splitting --format=esm --platform=browser --outdir=public/dist --define:process.env.NODE_ENV=\\\"production\\\" --minify",
-    "build:localdev": "node build-html.js && postcss ./src/client/global.css -o ./public/dist/global.css && esbuild src/client/*.tsx --bundle --splitting --format=esm --platform=browser --outdir=public/dist",
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "npm run build && vite preview",
+    "deploy": "npm run build && wrangler deploy",
+    "deploy:dev": "npm run build && wrangler deploy --env dev",
+    "clean": "rm -rf dist",
     "typegen": "wrangler types ./src/server/worker-configuration.d.ts --env-file .env.example",
-    "check": "tsc && eslint src/ && wrangler deploy --dry-run",
+    "check": "tsc -b && eslint src/ && npm run build && wrangler deploy --dry-run",
     "docs:generate": "typedoc",
     "docs:serve": "typedoc --watch"
   },
@@ -34,6 +34,7 @@
     "react-cookie-consent": "^10.0.2",
     "react-dom": "^19.3.1",
     "react-modal-global": "^2.3.7",
+    "react-router": "^8.5.3",
     "react-toastify": "^11.2.0",
     "soundcloud.ts": "^0.7.4",
     "unique-username-generator": "^1.5.1",
@@ -43,7 +44,8 @@
   "devDependencies": {
     "@antfu/eslint-config": "^10.0.0",
     "@eslint-react/eslint-plugin": "^5.30.3",
-    "@tailwindcss/postcss": "^4.3.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "@cloudflare/vite-plugin": "^1.70.2",
     "@types/chroma-js": "^3.1.3",
     "@types/howler": "^2.2.13",
     "@types/lodash": "^4.17.27",
@@ -53,16 +55,14 @@
     "@types/react-dom": "^19.3.0",
     "@typescript-eslint/eslint-plugin": "^8.73.0",
     "@typescript-eslint/parser": "^8.61.0",
-    "autoprefixer": "^10.6.2",
-    "esbuild": "^0.28.2",
+    "@vitejs/plugin-react": "^4.5.0",
     "eslint": "^10.15.0",
     "eslint-plugin-react-refresh": "^0.5.8",
-    "postcss": "^8.5.33",
-    "postcss-cli": "^12.0.0",
     "tailwindcss": "^4.3.1",
     "typedoc": "^0.28.20",
     "typescript": "^6.0.3",
     "universal-cookie": "^8.1.2",
+    "vite": "^7.0.0",
     "wrangler": "^4.163.0"
   },
   "overrides": {
@@ -70,7 +70,8 @@
       "typescript": "$typescript"
     },
     "react-modal-global": {
-      "react": "$react"
+      "react": "$react",
+      "react-dom": "$react-dom"
     }
   }
 }

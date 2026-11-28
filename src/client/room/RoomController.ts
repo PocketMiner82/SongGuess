@@ -180,6 +180,11 @@ export class RoomController {
   spectator: boolean = true;
 
   /**
+   * Whether this instance is about to be destructed.
+   */
+  destroying: boolean = false;
+
+  /**
    * Creates a new RoomController instance and initializes the socket connection.
    *
    * @param host the host used when creating the socket connection.
@@ -234,6 +239,10 @@ export class RoomController {
    * Handles the "open" event of the socket connection.
    */
   private onOpen() {
+    if (this.destroying) {
+      return;
+    }
+
     console.log(`Connected to ${this.socket.room}`);
     if (this.reconnecting && this.autoReconnectTimeout) {
       toast.success("Reconnected successfully!");
@@ -258,6 +267,10 @@ export class RoomController {
   private onClose(ev: CloseEvent) {
     console.log(`Disconnected from ${this.socket.room} (${ev.code}):`, ev.reason);
 
+    if (this.destroying) {
+      return;
+    }
+
     // force hard reload when version is outdated
     if (ev.code === CLOSE_CODE_WRONG_VERSION) {
       Modal.open(FatalErrorDialog, {
@@ -274,7 +287,7 @@ export class RoomController {
       this.handleAutoReconnect();
     }
 
-    this.cleanup(false);
+    this.cleanup();
   }
 
   /**
@@ -283,11 +296,15 @@ export class RoomController {
    * @param ev The ErrorEvent containing details about the error.
    */
   private onError(ev: ErrorEvent) {
+    if (this.destroying) {
+      return;
+    }
+
     console.error(`Disconnected from ${this.socket.room} due to:`, ev);
 
     this.handleAutoReconnect();
 
-    this.cleanup(false);
+    this.cleanup();
   }
 
   /**
@@ -296,6 +313,10 @@ export class RoomController {
    * @param ev The MessageEvent containing the server message.
    */
   private onMessage(ev: MessageEvent) {
+    if (this.destroying) {
+      return;
+    }
+
     // try to parse JSON
     let json: ReturnType<typeof JSON.parse>;
     try {
@@ -425,16 +446,24 @@ export class RoomController {
 
   /**
    * Cleans up resources.
-   * @param closeSocket whether to also close the socket connection.
    */
-  public cleanup(closeSocket: boolean) {
-    //                                        CONNECTING or OPEN
-    if (closeSocket && this.socket.readyState <= WebSocket.OPEN) {
+  public cleanup() {
+    this.stopPingInterval();
+  }
+
+  /**
+   * Destroys this instance (prevents events (like onClose) to trigger).
+   */
+  public destroy() {
+    this.destroying = true;
+
+    if (this.socket.readyState === WebSocket.CONNECTING || this.socket.readyState === WebSocket.OPEN) {
       this.socket.close();
-      this.stopAutoReconnect();
     }
 
-    this.stopPingInterval();
+    this.cleanup();
+    this.stateChangeEventListeners = [];
+    this.stopAutoReconnect();
   }
 
   /**
@@ -471,6 +500,10 @@ export class RoomController {
    * Emits a countdown running event to be consumed by the audio player.
    */
   public playCountdownRunning() {
+    if (this.destroying) {
+      return;
+    }
+
     this.callOnStateChange({
       type: "audio_control",
       action: "play_countdown_running",
@@ -481,6 +514,10 @@ export class RoomController {
    * Emits a countdown end event to be consumed by the audio player.
    */
   public playCountdownEnd() {
+    if (this.destroying) {
+      return;
+    }
+
     this.callOnStateChange({
       type: "audio_control",
       action: "play_countdown_end",
