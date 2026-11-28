@@ -47,22 +47,19 @@
             "name": "SongGuessAPI"
           }
         ]
-      }
-    },
-    "localdev": {
-      "workers_dev": true,
-      "durable_objects": {
-        "bindings": [
-          {
-            "class_name": "SongGuessServer",
-            "name": "SongGuessServer"
-          },
-          {
-            "class_name": "SongGuessAPI",
-            "name": "SongGuessAPI"
-          }
-        ]
-      }
+      },
+      "assets": {
+        "directory": "./dist/",
+        "binding": "ASSETS",
+        "not_found_handling": "single-page-application"
+      },
+      "observability": {
+        "enabled": true
+      },
+      "upload_source_maps": true,
+      "compatibility_flags": [
+        "global_fetch_private_origin"
+      ]
     }
   }
 }
