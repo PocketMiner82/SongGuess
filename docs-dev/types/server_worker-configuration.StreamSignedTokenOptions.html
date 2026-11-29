@@ -13,7 +13,7 @@
 <h1>Type Alias StreamSignedTokenOptions</h1></div>
 <div class="tsd-signature"><span class="tsd-signature-keyword">type</span> <span class="tsd-kind-type-alias">StreamSignedTokenOptions</span> <span class="tsd-signature-symbol">=</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#accessrules">accessRules</a><span class="tsd-signature-symbol">?:</span> <a href="server_worker-configuration.StreamAccessRule.html" class="tsd-signature-type tsd-kind-type-alias">StreamAccessRule</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#downloadable">downloadable</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#expiresat">expiresAt</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#flags">flags</a><span class="tsd-signature-symbol">?:</span> <a href="server_worker-configuration.StreamSignedTokenFlags.html" class="tsd-signature-type tsd-kind-type-alias">StreamSignedTokenFlags</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#notbefore">notBefore</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#signingkey">signingKey</a><span class="tsd-signature-symbol">?:</span> <a href="server_worker-configuration.StreamSigningKey.html" class="tsd-signature-type tsd-kind-type-alias">StreamSigningKey</a><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in src/server/worker-configuration.d.ts:14768</li></ul></aside>
+<li>Defined in src/server/worker-configuration.d.ts:14756</li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -38,7 +38,7 @@
 evaluated in order, and the first rule that matches is applied.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in src/server/worker-configuration.d.ts:14794</li></ul></aside></section>
+<li>Defined in src/server/worker-configuration.d.ts:14782</li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="downloadable"><code class="tsd-tag">Optional</code><span>downloadable</span><a href="#downloadable" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">downloadable</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span></div>
@@ -51,7 +51,7 @@ evaluated in order, and the first rule that matches is applied.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in src/server/worker-configuration.d.ts:14789</li></ul></aside></section>
+<li>Defined in src/server/worker-configuration.d.ts:14777</li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="expiresat"><code class="tsd-tag">Optional</code><span>expires<wbr/>At</span><a href="#expiresat" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">expiresAt</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">number</span></div>
@@ -60,14 +60,14 @@ seconds. Must be in the future and no more than 24 hours from now.
 Defaults to one hour from now.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in src/server/worker-configuration.d.ts:14779</li></ul></aside></section>
+<li>Defined in src/server/worker-configuration.d.ts:14767</li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="flags"><code class="tsd-tag">Optional</code><span>flags</span><a href="#flags" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">flags</span><span class="tsd-signature-symbol">?:</span> <a href="server_worker-configuration.StreamSignedTokenFlags.html" class="tsd-signature-type tsd-kind-type-alias">StreamSignedTokenFlags</a></div>
 <div class="tsd-comment tsd-typography"><p>Additional flags for the token.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in src/server/worker-configuration.d.ts:14798</li></ul></aside></section>
+<li>Defined in src/server/worker-configuration.d.ts:14786</li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="notbefore"><code class="tsd-tag">Optional</code><span>not<wbr/>Before</span><a href="#notbefore" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">notBefore</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">number</span></div>
@@ -75,7 +75,7 @@ Defaults to one hour from now.</p>
 seconds. Must be earlier than <code>expiresAt</code>. Defaults to one hour ago.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in src/server/worker-configuration.d.ts:14784</li></ul></aside></section>
+<li>Defined in src/server/worker-configuration.d.ts:14772</li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="signingkey"><code class="tsd-tag">Optional</code><span>signing<wbr/>Key</span><a href="#signingkey" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">signingKey</span><span class="tsd-signature-symbol">?:</span> <a href="server_worker-configuration.StreamSigningKey.html" class="tsd-signature-type tsd-kind-type-alias">StreamSigningKey</a></div>
@@ -83,7 +83,7 @@ seconds. Must be earlier than <code>expiresAt</code>. Defaults to one hour ago.<
 with a key Stream manages for the account.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in src/server/worker-configuration.d.ts:14773</li></ul></aside></section></section></details></div>
+<li>Defined in src/server/worker-configuration.d.ts:14761</li></ul></aside></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
