@@ -43,7 +43,7 @@ export abstract class Game implements IEventListener {
   /**
    * The current game phase
    */
-  gamePhase: GamePhase = GamePhase.SHOW_POINTS;
+  gamePhase: GamePhase = GamePhase.PICKING;
 
   /**
    * The index of the current question. 0 based.
@@ -130,7 +130,7 @@ export abstract class Game implements IEventListener {
     msgs.push(this.getProgressBarUpdateMessage());
 
     // directly return pause message if this is the end of the question and next question starts shortly...
-    if (this.gamePhase === GamePhase.SHOW_POINTS) {
+    if (this.gamePhase >= GamePhase.PRE_SHOW_POINTS) {
       msgs.push(this.getAudioControlMessage("pause"));
       return msgs;
     }
@@ -177,6 +177,7 @@ export abstract class Game implements IEventListener {
         offset = this.questionTick - this.room.config.getQuestionAnsweringTick() - 1;
         break;
       case GamePhase.ANSWER:
+      case GamePhase.PRE_SHOW_POINTS:
       case GamePhase.SHOW_POINTS:
         duration = 0;
         offset = 0;
@@ -299,7 +300,7 @@ export abstract class Game implements IEventListener {
         // start new round if no one added a question in the picking phase
         if (!this.currentQuestion) {
           this.questionTick = QUESTION_ROUND_START_TICK;
-          this.gamePhase = GamePhase.SHOW_POINTS;
+          this.gamePhase = GamePhase.PICKING;
           this.onTick();
           return;
         }
@@ -321,14 +322,16 @@ export abstract class Game implements IEventListener {
         this.room.broadcastRoomStateMessage();
         break;
 
-      // show points players got (and pause music to allow fade out)
+      // will open player view fullscreen on clients with animation
       case this.room.config.getQuestionShowPointsTick():
-        this.gamePhase = GamePhase.SHOW_POINTS;
+        this.gamePhase = GamePhase.PRE_SHOW_POINTS;
 
         this.room.broadcastRoomStateMessage();
         break;
 
+      // only then show the points
       case this.room.config.getQuestionShowPointsAnimationTick():
+        this.gamePhase = GamePhase.SHOW_POINTS;
         this.calculatePoints();
 
         this.room.broadcastRoomStateMessage();
@@ -514,7 +517,7 @@ export abstract class Game implements IEventListener {
     this.room.server.logger.info("Resetting game to lobby state...");
 
     this.questionTick = QUESTION_ROUND_START_TICK;
-    this.gamePhase = GamePhase.SHOW_POINTS;
+    this.gamePhase = GamePhase.PICKING;
     this.currentQuestionIndex = -1;
     this.roundCurrent = 0;
     this.room.state = "lobby";
