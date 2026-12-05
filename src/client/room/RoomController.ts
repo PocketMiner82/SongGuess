@@ -111,6 +111,13 @@ export class RoomController {
   };
 
   /**
+   * Gets the points for the current question or undefined if not available.
+   */
+  get currentQuestionPoints(): number | undefined {
+    return this.players.get(this.uuid)?.answerData?.questionPoints;
+  }
+
+  /**
    * Whether the current player is the host of the room.
    */
   get isHost(): boolean {

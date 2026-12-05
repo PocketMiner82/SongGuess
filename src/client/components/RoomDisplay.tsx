@@ -27,7 +27,7 @@ export function RoomDisplay({ hasJoined, setHasJoined }: { hasJoined: boolean; s
   useRoomControllerMessageTypeListener(controller, "pong");
 
   const isRoundResults = controller.state === "ingame"
-    && controller.questionData.roundMsg?.gamePhase === GamePhase.SHOW_POINTS;
+    && (controller.questionData.roundMsg?.gamePhase ?? GamePhase.PICKING) >= GamePhase.PRE_SHOW_POINTS;
 
   const [expanded, setExpanded] = useState(false);
   // The mobile sidebar is auto-sized, so pin its height to give flex-grow a fixed starting point.

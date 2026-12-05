@@ -1,6 +1,6 @@
 {
   "name": "songguess",
-  "version": "4.2.0-dev.1",
+  "version": "4.2.0-dev.3",
   "type": "module",
   "private": true,
   "scripts": {
@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "npm run build && vite preview",
+    "wrangler-preview": "npm run build && wrangler dev",
     "deploy": "npm run build && wrangler deploy --env=\"\" --config wrangler.json",
     "deploy:dev": "npm run build && wrangler deploy --env dev --config wrangler.json",
     "clean": "rm -rf dist",

@@ -13,7 +13,7 @@ import { Modal } from "./Modal";
  * Main application component for the game room.
  * Manages room initialization, routing between game states, and global room providers.
  */
-export function RoomPage() {
+export default function RoomPage() {
   const roomID = new URLSearchParams(window.location.search).get("id") ?? "null";
   const [cookies, setCookie] = useCookies<
     "userID" | "userName" | "audioVolume" | "audioMuted",

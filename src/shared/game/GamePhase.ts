@@ -20,7 +20,17 @@ export enum GamePhase {
   ANSWER,
 
   /**
-   * The phase where the points get shown and the music gets paused.
+   * The phase where the player view gets fullscreen and the music gets paused.
+   */
+  PRE_SHOW_POINTS,
+
+  /**
+   * The phase where the points get actually shown.
    */
   SHOW_POINTS,
+
+  /**
+   * Game phase when the game is not yet initialized. MUST be the last entry.
+   */
+  NOT_INITIALIZED,
 }

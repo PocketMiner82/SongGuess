@@ -1,10 +1,11 @@
 import type { ICookieProps } from "../../../types/ICookieProps";
 import type { ServerMessage } from "../../../types/MessageTypes";
-import { useCallback } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { useCookies } from "react-cookie";
+import { GamePhase } from "../../../shared/game/GamePhase";
 import { useAudioPlayer } from "../../hooks/audio/AudioPlayerHook";
 import { useControllerContext } from "../../hooks/RoomControllerHooks";
-import { useRoomControllerListener } from "../../hooks/RoomControllerListenerHooks";
+import { useRoomControllerListener, useRoomControllerMessageTypeListener } from "../../hooks/RoomControllerListenerHooks";
 import { AudioControls } from "./AudioControls";
 
 /**
@@ -20,6 +21,36 @@ export function AudioComponent() {
   const mainPlayer = useAudioPlayer(audioVolume, audioMuted);
   const countdownRunningPlayer = useAudioPlayer(audioVolume, audioMuted, "/sounds/countdown_running_1.mp3");
   const countdownDonePlayer = useAudioPlayer(audioVolume, audioMuted, "/sounds/countdown_done_1.mp3");
+  const showPointsGoodPlayer = useAudioPlayer(audioVolume, audioMuted, "/sounds/show_points_good_1.wav");
+  const showPointsBadPlayer = useAudioPlayer(audioVolume, audioMuted, "/sounds/show_points_bad_1.wav");
+
+  useRoomControllerMessageTypeListener(controller, "round_state");
+  useRoomControllerMessageTypeListener(controller, "room_state");
+
+  const previousGamePhaseRef = useRef<GamePhase>(null);
+
+  useEffect(() => {
+    let player: Howl | null = null;
+
+    // we dont want to re-run the effect when controller.currentQuestionPoints updates. only when the game phase changes
+    if (controller.questionData.roundMsg?.gamePhase === GamePhase.SHOW_POINTS && previousGamePhaseRef.current !== GamePhase.SHOW_POINTS) {
+      player = (controller.currentQuestionPoints ?? 0) > 0
+        ? showPointsGoodPlayer.howler
+        : showPointsBadPlayer.howler;
+    }
+
+    if (player) {
+      player.seek(0);
+      player.play();
+    }
+
+    previousGamePhaseRef.current = controller.questionData.roundMsg?.gamePhase ?? null;
+  }, [
+    controller.currentQuestionPoints,
+    controller.questionData.roundMsg?.gamePhase,
+    showPointsBadPlayer.howler,
+    showPointsGoodPlayer.howler,
+  ]);
 
   useRoomControllerListener(controller, useCallback((msg: ServerMessage | null) => {
     // perform requested action
@@ -68,13 +99,12 @@ export function AudioComponent() {
 
     return false;
   }, [
-    countdownRunningPlayer.howler,
-    countdownDonePlayer.howler,
     mainPlayer,
-    controller.config.audioStartPosition,
-    controller.config.timePerQuestion,
+    controller.config,
     controller.questionData.audioStartPos,
     controller.questionData.progressbarOffset,
+    countdownRunningPlayer.howler,
+    countdownDonePlayer.howler,
   ]));
 
   return (
