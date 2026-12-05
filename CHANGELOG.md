@@ -1,3 +1,10 @@
+# [4.2.0-dev.1](https://github.com/PocketMiner82/SongGuess/compare/4.1.2-dev.4...4.2.0-dev.1) (2026-12-05)
+
+
+### Features
+
+* add extra points shown game phase and show playerlist centered there ([60e0e8f](https://github.com/PocketMiner82/SongGuess/commit/60e0e8f49d181a831733c4b2c37373a4dc846eb6))
+
 ## [4.1.2-dev.4](https://github.com/PocketMiner82/SongGuess/compare/4.1.2-dev.3...4.1.2-dev.4) (2026-11-29)
 
 ## [4.1.2-dev.3](https://github.com/PocketMiner82/SongGuess/compare/4.1.2-dev.2...4.1.2-dev.3) (2026-11-29)
