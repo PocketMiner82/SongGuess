@@ -1,3 +1,10 @@
+# [4.2.0-dev.5](https://github.com/PocketMiner82/SongGuess/compare/4.2.0-dev.4...4.2.0-dev.5) (2026-12-05)
+
+
+### Bug Fixes
+
+* allow usernames with up to 32 characters ([e9c76fd](https://github.com/PocketMiner82/SongGuess/commit/e9c76fd7126e33361be7e77640aa890f2f227f32))
+
 # [4.2.0-dev.4](https://github.com/PocketMiner82/SongGuess/compare/4.2.0-dev.3...4.2.0-dev.4) (2026-12-05)
 
 # [4.2.0-dev.3](https://github.com/PocketMiner82/SongGuess/compare/4.2.0-dev.2...4.2.0-dev.3) (2026-12-05)
