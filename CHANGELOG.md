@@ -1,3 +1,10 @@
+# [4.2.0-dev.3](https://github.com/PocketMiner82/SongGuess/compare/4.2.0-dev.2...4.2.0-dev.3) (2026-12-05)
+
+
+### Bug Fixes
+
+* playerpicks game was not loading + split big bundled client js file ([e209e12](https://github.com/PocketMiner82/SongGuess/commit/e209e12ff14f3bd607d96fb31f4c997ca264d550))
+
 # [4.2.0-dev.2](https://github.com/PocketMiner82/SongGuess/compare/4.2.0-dev.1...4.2.0-dev.2) (2026-12-05)
 
 
