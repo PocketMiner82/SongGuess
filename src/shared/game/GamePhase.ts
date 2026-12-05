@@ -20,7 +20,7 @@ export enum GamePhase {
   ANSWER,
 
   /**
-   * Shortly before the next round starts, the music should get paused.
+   * The phase where the points get shown and the music gets paused.
    */
-  PAUSE_MUSIC,
+  SHOW_POINTS,
 }

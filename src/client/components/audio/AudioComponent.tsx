@@ -2,7 +2,6 @@ import type { ICookieProps } from "../../../types/ICookieProps";
 import type { ServerMessage } from "../../../types/MessageTypes";
 import { useCallback } from "react";
 import { useCookies } from "react-cookie";
-import { QUESTION_PADDING_TICKS } from "../../../shared/ConfigConstants";
 import { useAudioPlayer } from "../../hooks/audio/AudioPlayerHook";
 import { useControllerContext } from "../../hooks/RoomControllerHooks";
 import { useRoomControllerListener } from "../../hooks/RoomControllerListenerHooks";
@@ -41,7 +40,7 @@ export function AudioComponent() {
 
           mainPlayer.playWithPositionAndFade(
             startPosition,
-            controller.config.timePerQuestion + QUESTION_PADDING_TICKS,
+            controller.config.getAudioPlayTime(),
             controller.questionData.progressbarOffset,
           );
           break;

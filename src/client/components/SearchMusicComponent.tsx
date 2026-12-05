@@ -4,7 +4,6 @@ import type { PlayerPickSongDialogProps } from "./modal/audio/PlayerPickSongDial
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useModalWindow } from "react-modal-global";
 import { albumRegex, artistRegex, songRegex } from "../../schemas/ValidationRegexes";
-import { QUESTION_PADDING_TICKS } from "../../shared/ConfigConstants";
 import { getPlaylistByURL, performSearch } from "../../shared/Utils";
 import { useAudioPlayerContext } from "../hooks/audio/AudioPlayerContext";
 import { useControllerContext } from "../hooks/RoomControllerHooks";
@@ -183,7 +182,7 @@ export function SearchMusicComponent({
 
     if (player.audioURL !== audioURL || player.state !== "playing") {
       await player.load(audioURL);
-      await player.playWithPositionAndFade(controller.config.audioStartPosition ?? 0, controller.config.timePerQuestion + QUESTION_PADDING_TICKS);
+      await player.playWithPositionAndFade(controller.config.audioStartPosition ?? 0, controller.config.getAudioPlayTime());
 
       if (playerPicksMode) {
         Modal.open(PlayerPickSongDialog, {

@@ -1,7 +1,6 @@
 import type { PlayerPickSongDialogProps } from "./PlayerPickSongDialogProps.ts";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useModalWindow } from "react-modal-global";
-import { QUESTION_PADDING_TICKS } from "../../../../shared/ConfigConstants";
 import { GamePhase } from "../../../../shared/game/GamePhase";
 import { useAudioPlayerContext } from "../../../hooks/audio/AudioPlayerContext";
 import { useControllerContext } from "../../../hooks/RoomControllerHooks";
@@ -37,7 +36,7 @@ export function PlayerPickSongComponent({
 
   const isFixed = controller.config.audioStartPosition !== null;
   const guesstimeSeconds = controller.config.timePerQuestion;
-  const audioPlaytimeSeconds = controller.config.timePerQuestion + QUESTION_PADDING_TICKS;
+  const audioPlaytimeSeconds = controller.config.getAudioPlayTime();
 
   const duration = player.howler?.duration() ?? 0;
   const [startPosSeconds, setStartPosSeconds] = useState(0);
