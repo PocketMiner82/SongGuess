@@ -1,3 +1,10 @@
+# [4.2.0-dev.7](https://github.com/PocketMiner82/SongGuess/compare/4.2.0-dev.6...4.2.0-dev.7) (2026-12-05)
+
+
+### Bug Fixes
+
+* reconnect when pong not received after timeout ([7d3943f](https://github.com/PocketMiner82/SongGuess/commit/7d3943f22c2756da8aa9c1c1916689f6dbc5a176))
+
 # [4.2.0-dev.6](https://github.com/PocketMiner82/SongGuess/compare/4.2.0-dev.5...4.2.0-dev.6) (2026-12-05)
 
 # [4.2.0-dev.5](https://github.com/PocketMiner82/SongGuess/compare/4.2.0-dev.4...4.2.0-dev.5) (2026-12-05)
