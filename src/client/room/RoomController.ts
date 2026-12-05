@@ -41,6 +41,11 @@ import { QuestionData } from "./QuestionData";
 export const PING_INTERVAL = 1000;
 
 /**
+ * The timeout after a ping was sent and no answer was received, after which a reconnection is tried.
+ */
+export const PING_TIMEOUT = 3000;
+
+/**
  * Manages the connection and state of a room.
  */
 export class RoomController {
@@ -157,9 +162,14 @@ export class RoomController {
   playedSongs: Song[] = [];
 
   /**
-   * The interval of the ping function.
+   * The timeout after which a ping is considered lost (triggers reconnect).
    */
-  pingInterval?: number;
+  pingTimeout?: number;
+
+  /**
+   * The timeout after which a new ping is sent after a pong.
+   */
+  pingSendTimeout?: number;
 
   /**
    * The current ping sequence number.
@@ -261,7 +271,7 @@ export class RoomController {
     this.reconnecting = false;
     this.autoReconnectTimeout = null;
 
-    this.startPingInterval();
+    this.sendPing();
     this.setIsReady(true);
     this.autoReconnectTimeout = null;
   }
@@ -363,6 +373,8 @@ export class RoomController {
         this.currentPingMs = this.pingSeq !== this.pongSeq
           ? PING_INTERVAL
           : Math.round(performance.now() - this.pingStart);
+
+        this.runPingSendTimeout();
         break;
       case "confirmation":
         if (msg.error) {
@@ -455,7 +467,7 @@ export class RoomController {
    * Cleans up resources.
    */
   public cleanup() {
-    this.stopPingInterval();
+    this.clearPingTimeouts();
   }
 
   /**
@@ -556,13 +568,13 @@ export class RoomController {
   }
 
   /**
-   * Starts the ping interval if not running. Will send pings to the server every second.
+   * Starts the ping send timeout which will send the ping after {@link PING_INTERVAL}.
    * @private
    */
-  private startPingInterval() {
-    if (!this.pingInterval) {
-      this.pingInterval = window.setInterval(() => this.sendPing(), PING_INTERVAL);
-      this.sendPing();
+  private runPingSendTimeout() {
+    if (!this.pingSendTimeout) {
+      this.clearPingTimeouts();
+      this.pingSendTimeout = window.setTimeout(() => this.sendPing(), PING_INTERVAL);
     }
   }
 
@@ -570,10 +582,15 @@ export class RoomController {
    * Stops ping interval if running.
    * @private
    */
-  private stopPingInterval() {
-    if (this.pingInterval) {
-      window.clearInterval(this.pingInterval);
-      this.pingInterval = undefined;
+  private clearPingTimeouts() {
+    if (this.pingTimeout) {
+      window.clearInterval(this.pingTimeout);
+      this.pingTimeout = undefined;
+    }
+
+    if (this.pingSendTimeout) {
+      window.clearTimeout(this.pingSendTimeout);
+      this.pingSendTimeout = undefined;
     }
   }
 
@@ -581,16 +598,23 @@ export class RoomController {
    * Sends a ping with the current sequence number to the server and tracks the start timestamp.
    */
   private sendPing() {
-    if (this.pingSeq !== this.pongSeq) {
-      // server did not respond fast enough, calling handleMessage will set ping to max
-      this.handleMessage({ type: "pong", seq: this.pongSeq });
-    }
-
     this.pingStart = performance.now();
     this.socket.send(JSON.stringify({
       type: "ping",
       seq: ++this.pingSeq,
     } satisfies PingMessage));
+
+    this.pingSendTimeout = undefined;
+
+    this.pingTimeout = window.setTimeout(() => {
+      this.pingTimeout = undefined;
+
+      // server did not respond fast enough, calling handleMessage will set ping to max
+      this.handleMessage({ type: "pong", seq: this.pongSeq });
+
+      // try to reconnect
+      this.socket.close();
+    }, PING_TIMEOUT);
   }
 
   /**
