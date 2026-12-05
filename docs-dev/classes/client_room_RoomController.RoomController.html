@@ -15,7 +15,7 @@
 <div class="tsd-comment tsd-typography"><p>Manages the connection and state of a room.</p>
 </div></section><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L46">src/client/room/RoomController.ts:46</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L51">src/client/room/RoomController.ts:51</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -34,9 +34,10 @@
 <a href="#filteredsongscount" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>filtered<wbr/>Songs<wbr/>Count</span></a>
 <a href="#getcookies" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>get<wbr/>Cookies</span></a>
 <a href="#host" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>host</span></a>
-<a href="#pinginterval" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ping<wbr/>Interval?</span></a>
+<a href="#pingsendtimeout" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ping<wbr/>Send<wbr/>Timeout?</span></a>
 <a href="#pingseq" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ping<wbr/>Seq</span></a>
 <a href="#pingstart" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ping<wbr/>Start</span></a>
+<a href="#pingtimeout" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ping<wbr/>Timeout?</span></a>
 <a href="#playedsongs" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>played<wbr/>Songs</span></a>
 <a href="#playlists" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>playlists</span></a>
 <a href="#pongseq" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>pong<wbr/>Seq</span></a>
@@ -68,6 +69,7 @@
 <a href="#callonstatechange" class="tsd-index-link tsd-is-private"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>call<wbr/>On<wbr/>State<wbr/>Change</span></a>
 <a href="#checkcurrentquestionisbyuuid" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>check<wbr/>Current<wbr/>Question<wbr/>Is<wbr/>By<wbr/>UUID</span></a>
 <a href="#cleanup" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>cleanup</span></a>
+<a href="#clearpingtimeouts" class="tsd-index-link tsd-is-private"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>clear<wbr/>Ping<wbr/>Timeouts</span></a>
 <a href="#destroy" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>destroy</span></a>
 <a href="#generateplaylistsfile" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>generate<wbr/>Playlists<wbr/>File</span></a>
 <a href="#handleautoreconnect" class="tsd-index-link tsd-is-private"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>handle<wbr/>Auto<wbr/>Reconnect</span></a>
@@ -85,14 +87,13 @@
 <a href="#registeronstatechangelistener" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>register<wbr/>On<wbr/>State<wbr/>Change<wbr/>Listener</span></a>
 <a href="#removeplaylist" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>remove<wbr/>Playlist</span></a>
 <a href="#returnto" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>return<wbr/>To</span></a>
+<a href="#runpingsendtimeout" class="tsd-index-link tsd-is-private"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>run<wbr/>Ping<wbr/>Send<wbr/>Timeout</span></a>
 <a href="#selectanswer" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>select<wbr/>Answer</span></a>
 <a href="#selectanswertext" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>select<wbr/>Answer<wbr/>Text</span></a>
 <a href="#sendconfig" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>send<wbr/>Config</span></a>
 <a href="#sendping" class="tsd-index-link tsd-is-private"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>send<wbr/>Ping</span></a>
 <a href="#startgame" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>start<wbr/>Game</span></a>
-<a href="#startpinginterval" class="tsd-index-link tsd-is-private"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>start<wbr/>Ping<wbr/>Interval</span></a>
 <a href="#stopautoreconnect" class="tsd-index-link tsd-is-private"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>stop<wbr/>Auto<wbr/>Reconnect</span></a>
-<a href="#stoppinginterval" class="tsd-index-link tsd-is-private"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>stop<wbr/>Ping<wbr/>Interval</span></a>
 <a href="#transferhost" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>transfer<wbr/>Host</span></a>
 <a href="#unregisteronstatechangelistener" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>unregister<wbr/>On<wbr/>State<wbr/>Change<wbr/>Listener</span></a>
 <a href="#updateusername" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update<wbr/>Username</span></a>
@@ -128,7 +129,7 @@
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <a href="" class="tsd-signature-type tsd-kind-class">RoomController</a></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L203">src/client/room/RoomController.ts:203</a></li></ul></aside></div></li></ul></section></section></details>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L213">src/client/room/RoomController.ts:213</a></li></ul></aside></div></li></ul></section></section></details>
 <details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Properties"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
 <h2 class="tsd-anchor-link" id="properties-1">Properties<a href="#properties-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
 <section>
@@ -138,70 +139,77 @@
 <div class="tsd-comment tsd-typography"><p>Auto reconnect timeout. If set, then auto reconnect is currently running or failed.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L67">src/client/room/RoomController.ts:67</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L72">src/client/room/RoomController.ts:72</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="config"><span>config</span><a href="#config" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">config</span><span class="tsd-signature-symbol">:</span> <a href="shared_BaseConfig.BaseConfig.html" class="tsd-signature-type tsd-kind-class">BaseConfig</a><span class="tsd-signature-symbol"> = ...</span></div>
 <div class="tsd-comment tsd-typography"><p>The config of this room</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L147">src/client/room/RoomController.ts:147</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L152">src/client/room/RoomController.ts:152</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="currentpingms"><span>current<wbr/>Ping<wbr/>Ms</span><a href="#currentpingms" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">currentPingMs</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = -1</span></div>
 <div class="tsd-comment tsd-typography"><p>The current ping in milliseconds.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L182">src/client/room/RoomController.ts:182</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L192">src/client/room/RoomController.ts:192</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="destroying"><span>destroying</span><a href="#destroying" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">destroying</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol"> = false</span></div>
 <div class="tsd-comment tsd-typography"><p>Whether this instance is about to be destructed.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L192">src/client/room/RoomController.ts:192</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L202">src/client/room/RoomController.ts:202</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="filteredsongscount"><span>filtered<wbr/>Songs<wbr/>Count</span><a href="#filteredsongscount" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">filteredSongsCount</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 0</span></div>
 <div class="tsd-comment tsd-typography"><p>The amount of filtered songs</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L142">src/client/room/RoomController.ts:142</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L147">src/client/room/RoomController.ts:147</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getcookies"><code class="tsd-tag">Readonly</code><span>get<wbr/>Cookies</span><a href="#getcookies" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">getCookies</span><span class="tsd-signature-symbol">:</span> <a href="../types/types_CookieFunctionTypes.CookieGetter.html" class="tsd-signature-type tsd-kind-type-alias">CookieGetter</a></div>
 <div class="tsd-comment tsd-typography"><p>What cookies are currently set.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L206">src/client/room/RoomController.ts:206</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L216">src/client/room/RoomController.ts:216</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="host"><code class="tsd-tag">Readonly</code><span>host</span><a href="#host" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">host</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
 <div class="tsd-comment tsd-typography"><p>the host used when creating the socket connection.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L204">src/client/room/RoomController.ts:204</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L214">src/client/room/RoomController.ts:214</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
-<h3 class="tsd-anchor-link" id="pinginterval"><code class="tsd-tag">Optional</code><span>ping<wbr/>Interval</span><a href="#pinginterval" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<div class="tsd-signature"><span class="tsd-kind-property">pingInterval</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span></div>
-<div class="tsd-comment tsd-typography"><p>The interval of the ping function.</p>
+<h3 class="tsd-anchor-link" id="pingsendtimeout"><code class="tsd-tag">Optional</code><span>ping<wbr/>Send<wbr/>Timeout</span><a href="#pingsendtimeout" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">pingSendTimeout</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span></div>
+<div class="tsd-comment tsd-typography"><p>The timeout after which a new ping is sent after a pong.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L162">src/client/room/RoomController.ts:162</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L172">src/client/room/RoomController.ts:172</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="pingseq"><span>ping<wbr/>Seq</span><a href="#pingseq" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">pingSeq</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 0</span></div>
 <div class="tsd-comment tsd-typography"><p>The current ping sequence number.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L167">src/client/room/RoomController.ts:167</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L177">src/client/room/RoomController.ts:177</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="pingstart"><span>ping<wbr/>Start</span><a href="#pingstart" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">pingStart</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 0</span></div>
 <div class="tsd-comment tsd-typography"><p>The performance.now() timestamp when the last ping was sent.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L177">src/client/room/RoomController.ts:177</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L187">src/client/room/RoomController.ts:187</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="pingtimeout"><code class="tsd-tag">Optional</code><span>ping<wbr/>Timeout</span><a href="#pingtimeout" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">pingTimeout</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span></div>
+<div class="tsd-comment tsd-typography"><p>The timeout after which a ping is considered lost (triggers reconnect).</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L167">src/client/room/RoomController.ts:167</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="playedsongs"><span>played<wbr/>Songs</span><a href="#playedsongs" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">playedSongs</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">{</span><br/>    <span class="tsd-kind-property">artist</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">audioURL</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">cover</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">hrefURL</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol"> = []</span></div>
@@ -232,7 +240,7 @@ Currently only audio previews from Apple Music, SoundCloud and YT are allowed.</
 <div class="tsd-comment tsd-typography"><p>The name of the song.</p>
 </div></li></ul></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L157">src/client/room/RoomController.ts:157</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L162">src/client/room/RoomController.ts:162</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="playlists"><span>playlists</span><a href="#playlists" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">playlists</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">{</span><br/>    <span class="tsd-kind-property">cover</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">hrefURL</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">songs</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">{</span><br/>        <span class="tsd-kind-property">artist</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">audioURL</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">cover</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">hrefURL</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">subtitle</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol"> = []</span></div>
@@ -262,35 +270,35 @@ Currently only audio previews from Apple Music, SoundCloud and YT are allowed.</
 <div class="tsd-comment tsd-typography"><p>An optional subtitle with additional information about the playlist</p>
 </div></li></ul></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L130">src/client/room/RoomController.ts:130</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L135">src/client/room/RoomController.ts:135</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="pongseq"><span>pong<wbr/>Seq</span><a href="#pongseq" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">pongSeq</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 0</span></div>
 <div class="tsd-comment tsd-typography"><p>The last received sequence number by the server.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L172">src/client/room/RoomController.ts:172</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L182">src/client/room/RoomController.ts:182</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="questiondata"><span>question<wbr/>Data</span><a href="#questiondata" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">questionData</span><span class="tsd-signature-symbol">:</span> <a href="client_room_QuestionData.QuestionData.html" class="tsd-signature-type tsd-kind-class">QuestionData</a><span class="tsd-signature-symbol"> = ...</span></div>
 <div class="tsd-comment tsd-typography"><p>The currently cached ingame data</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L152">src/client/room/RoomController.ts:152</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L157">src/client/room/RoomController.ts:157</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="reconnecting"><span>reconnecting</span><a href="#reconnecting" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">reconnecting</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol"> = false</span></div>
 <div class="tsd-comment tsd-typography"><p>Whether the WebSocket is currently reconnecting</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L62">src/client/room/RoomController.ts:62</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L67">src/client/room/RoomController.ts:67</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="roomid"><code class="tsd-tag">Readonly</code><span>room<wbr/>ID</span><a href="#roomid" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">roomID</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
 <div class="tsd-comment tsd-typography"><p>The ID of the room to connect to.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L205">src/client/room/RoomController.ts:205</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L215">src/client/room/RoomController.ts:215</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-private">
 <h3 class="tsd-anchor-link" id="roomstate"><code class="tsd-tag">Private</code> <code class="tsd-tag">Optional</code><span>room<wbr/>State</span><a href="#roomstate" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">roomState</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">{</span><br/>    <span class="tsd-kind-property">players</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Record</span><span class="tsd-signature-symbol">&lt;</span><br/>        <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>        <span class="tsd-signature-symbol">{</span><br/>            <span class="tsd-kind-property">answerData</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">{</span><br/>                <span class="tsd-kind-property">answer</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>                <span class="tsd-kind-property">answerIndex</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>                <span class="tsd-kind-property">answerSpeed</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>                <span class="tsd-kind-property">answerTimestamp</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>                <span class="tsd-kind-property">questionPoints</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>            <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">;</span><br/>            <span class="tsd-kind-property">color</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>            <span class="tsd-kind-property">hasPicked</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>            <span class="tsd-kind-property">isHost</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>            <span class="tsd-kind-property">isSpectator</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>            <span class="tsd-kind-property">points</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>            <span class="tsd-kind-property">username</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>            <span class="tsd-kind-property">uuid</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">state</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;lobby&quot;</span><br/>    <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;results&quot;</span><br/>    <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;ingame&quot;</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">type</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;room_state&quot;</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">uuid</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div>
@@ -312,42 +320,42 @@ Currently only audio previews from Apple Music, SoundCloud and YT are allowed.</
 <div class="tsd-comment tsd-typography"><p>The player's unique identifier generated by the server. Not connection id!</p>
 </div></li></ul></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L74">src/client/room/RoomController.ts:74</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L79">src/client/room/RoomController.ts:79</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setcookies"><code class="tsd-tag">Readonly</code><span>set<wbr/>Cookies</span><a href="#setcookies" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">setCookies</span><span class="tsd-signature-symbol">:</span> <a href="../types/types_CookieFunctionTypes.CookieSetter.html" class="tsd-signature-type tsd-kind-type-alias">CookieSetter</a></div>
 <div class="tsd-comment tsd-typography"><p>A function to allow updating cookies.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L207">src/client/room/RoomController.ts:207</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L217">src/client/room/RoomController.ts:217</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setisready"><code class="tsd-tag">Readonly</code><span>set<wbr/>Is<wbr/>Ready</span><a href="#setisready" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">setIsReady</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">ready</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">void</span></div>
 <div class="tsd-comment tsd-typography"><p>A function called when the connection was opened the first time.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L208">src/client/room/RoomController.ts:208</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L218">src/client/room/RoomController.ts:218</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-private">
 <h3 class="tsd-anchor-link" id="socket"><code class="tsd-tag">Private</code><span>socket</span><a href="#socket" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">socket</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">PartySocket</span></div>
 <div class="tsd-comment tsd-typography"><p>The PartySocket instance used for server communication.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L50">src/client/room/RoomController.ts:50</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L55">src/client/room/RoomController.ts:55</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="spectator"><span>spectator</span><a href="#spectator" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">spectator</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol"> = true</span></div>
 <div class="tsd-comment tsd-typography"><p>Whether we are just spectating.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L187">src/client/room/RoomController.ts:187</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L197">src/client/room/RoomController.ts:197</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-private">
 <h3 class="tsd-anchor-link" id="statechangeeventlisteners"><code class="tsd-tag">Private</code><span>state<wbr/>Change<wbr/>Event<wbr/>Listeners</span><a href="#statechangeeventlisteners" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">stateChangeEventListeners</span><span class="tsd-signature-symbol">:</span> <a href="../types/client_hooks_RoomControllerListenerHooks.ListenerCallback.html" class="tsd-signature-type tsd-kind-type-alias">ListenerCallback</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol"> = []</span></div>
 <div class="tsd-comment tsd-typography"><p>Listeners that are called whenever the state of the room changes.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L72">src/client/room/RoomController.ts:72</a></li></ul></aside></section></section></details>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L77">src/client/room/RoomController.ts:77</a></li></ul></aside></section></section></details>
 <details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Accessors"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
 <h2 class="tsd-anchor-link" id="accessors-1">Accessors<a href="#accessors-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
 <section>
@@ -361,7 +369,7 @@ Currently only audio previews from Apple Music, SoundCloud and YT are allowed.</
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">number</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L116">src/client/room/RoomController.ts:116</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L121">src/client/room/RoomController.ts:121</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="ishost"><span>is<wbr/>Host</span><a href="#ishost" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -372,7 +380,7 @@ Currently only audio previews from Apple Music, SoundCloud and YT are allowed.</
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L123">src/client/room/RoomController.ts:123</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L128">src/client/room/RoomController.ts:128</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="playermessages"><span>player<wbr/>Messages</span><a href="#playermessages" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -439,7 +447,7 @@ The index of the question the player selected.</p>
 <div class="tsd-comment tsd-typography"><p>The server generated uuid, NOT the connection id.</p>
 </div></li></ul><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L88">src/client/room/RoomController.ts:88</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L93">src/client/room/RoomController.ts:93</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="players"><span>players</span><a href="#players" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -450,7 +458,7 @@ The index of the question the player selected.</p>
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Map</span><span class="tsd-signature-symbol">&lt;</span><br/>    <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-signature-symbol">{</span><br/>        <span class="tsd-kind-property">answerData</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">{</span><br/>            <span class="tsd-kind-property">answer</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>            <span class="tsd-kind-property">answerIndex</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>            <span class="tsd-kind-property">answerSpeed</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>            <span class="tsd-kind-property">answerTimestamp</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>            <span class="tsd-kind-property">questionPoints</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">color</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">hasPicked</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">isHost</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">isSpectator</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">points</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">username</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">uuid</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L79">src/client/room/RoomController.ts:79</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L84">src/client/room/RoomController.ts:84</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="spectatorplayermessages"><span>spectator<wbr/>Player<wbr/>Messages</span><a href="#spectatorplayermessages" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -517,7 +525,7 @@ The index of the question the player selected.</p>
 <div class="tsd-comment tsd-typography"><p>The server generated uuid, NOT the connection id.</p>
 </div></li></ul><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L95">src/client/room/RoomController.ts:95</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L100">src/client/room/RoomController.ts:100</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="state"><span>state</span><a href="#state" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -528,7 +536,7 @@ The index of the question the player selected.</p>
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">&quot;lobby&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;results&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;ingame&quot;</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L135">src/client/room/RoomController.ts:135</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L140">src/client/room/RoomController.ts:140</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="userid"><span>user<wbr/>ID</span><a href="#userid" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -539,7 +547,7 @@ The index of the question the player selected.</p>
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">string</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L55">src/client/room/RoomController.ts:55</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L60">src/client/room/RoomController.ts:60</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="username"><span>username</span><a href="#username" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -550,7 +558,7 @@ The index of the question the player selected.</p>
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L109">src/client/room/RoomController.ts:109</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L114">src/client/room/RoomController.ts:114</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="uuid"><span>uuid</span><a href="#uuid" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -561,7 +569,7 @@ The index of the question the player selected.</p>
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">string</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L102">src/client/room/RoomController.ts:102</a></li></ul></aside></div></li></ul></section></section></details>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L107">src/client/room/RoomController.ts:107</a></li></ul></aside></div></li></ul></section></section></details>
 <details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
 <h2 class="tsd-anchor-link" id="methods-1">Methods<a href="#methods-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
 <section>
@@ -602,7 +610,7 @@ The index of the question the player selected.</p>
 </div></li></ul></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L720">src/client/room/RoomController.ts:720</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L744">src/client/room/RoomController.ts:744</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-private">
 <h3 class="tsd-anchor-link" id="callonstatechange"><code class="tsd-tag">Private</code><span>call<wbr/>On<wbr/>State<wbr/>Change</span><a href="#callonstatechange" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-private">
@@ -831,7 +839,7 @@ guess the song title by typing.</li>
 <li><span class="tsd-signature-type">null</span></li></ul></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L500">src/client/room/RoomController.ts:500</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L512">src/client/room/RoomController.ts:512</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="checkcurrentquestionisbyuuid"><span>check<wbr/>Current<wbr/>Question<wbr/>Is<wbr/>By<wbr/>UUID</span><a href="#checkcurrentquestionisbyuuid" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -849,7 +857,7 @@ guess the song title by typing.</li>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">boolean</span></h4><p>true if the game mode is player picks and the current round message pickerId matches the provided uuid.</p>
 <aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L733">src/client/room/RoomController.ts:733</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L757">src/client/room/RoomController.ts:757</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="cleanup"><span>cleanup</span><a href="#cleanup" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -860,7 +868,18 @@ guess the song title by typing.</li>
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L457">src/client/room/RoomController.ts:457</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L469">src/client/room/RoomController.ts:469</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-private">
+<h3 class="tsd-anchor-link" id="clearpingtimeouts"><code class="tsd-tag">Private</code><span>clear<wbr/>Ping<wbr/>Timeouts</span><a href="#clearpingtimeouts" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-private">
+<li class="tsd-is-private">
+<div class="tsd-signature tsd-anchor-link" id="clearpingtimeouts-1"><span class="tsd-kind-call-signature">clearPingTimeouts</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#clearpingtimeouts-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><code class="tsd-tag">Private</code>
+<div class="tsd-comment tsd-typography"><p>Stops ping interval if running.</p>
+</div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L585">src/client/room/RoomController.ts:585</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="destroy"><span>destroy</span><a href="#destroy" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -871,7 +890,7 @@ guess the song title by typing.</li>
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L464">src/client/room/RoomController.ts:464</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L476">src/client/room/RoomController.ts:476</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="generateplaylistsfile"><span>generate<wbr/>Playlists<wbr/>File</span><a href="#generateplaylistsfile" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -882,7 +901,7 @@ guess the song title by typing.</li>
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">string</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L641">src/client/room/RoomController.ts:641</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L665">src/client/room/RoomController.ts:665</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-private">
 <h3 class="tsd-anchor-link" id="handleautoreconnect"><code class="tsd-tag">Private</code><span>handle<wbr/>Auto<wbr/>Reconnect</span><a href="#handleautoreconnect" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-private">
@@ -893,7 +912,7 @@ guess the song title by typing.</li>
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L537">src/client/room/RoomController.ts:537</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L549">src/client/room/RoomController.ts:549</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-private">
 <h3 class="tsd-anchor-link" id="handlemessage"><code class="tsd-tag">Private</code><span>handle<wbr/>Message</span><a href="#handlemessage" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-private">
@@ -1121,7 +1140,7 @@ guess the song title by typing.</li>
 <h5><span class="tsd-kind-property">type</span><span class="tsd-signature-symbol">: </span><span class="tsd-signature-type">&quot;pong&quot;</span></h5></li></ul></li></ul></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L359">src/client/room/RoomController.ts:359</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L369">src/client/room/RoomController.ts:369</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="importplaylistsfromfile"><span>import<wbr/>Playlists<wbr/>From<wbr/>File</span><a href="#importplaylistsfromfile" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1147,7 +1166,7 @@ guess the song title by typing.</li>
 </div></li></ul></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L653">src/client/room/RoomController.ts:653</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L677">src/client/room/RoomController.ts:677</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-private">
 <h3 class="tsd-anchor-link" id="onclose"><code class="tsd-tag">Private</code><span>on<wbr/>Close</span><a href="#onclose" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-private">
@@ -1164,7 +1183,7 @@ guess the song title by typing.</li>
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L274">src/client/room/RoomController.ts:274</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L284">src/client/room/RoomController.ts:284</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-private">
 <h3 class="tsd-anchor-link" id="onerror"><code class="tsd-tag">Private</code><span>on<wbr/>Error</span><a href="#onerror" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-private">
@@ -1181,7 +1200,7 @@ guess the song title by typing.</li>
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L305">src/client/room/RoomController.ts:305</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L315">src/client/room/RoomController.ts:315</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-private">
 <h3 class="tsd-anchor-link" id="onmessage"><code class="tsd-tag">Private</code><span>on<wbr/>Message</span><a href="#onmessage" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-private">
@@ -1198,7 +1217,7 @@ guess the song title by typing.</li>
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L322">src/client/room/RoomController.ts:322</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L332">src/client/room/RoomController.ts:332</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-private">
 <h3 class="tsd-anchor-link" id="onopen"><code class="tsd-tag">Private</code><span>on<wbr/>Open</span><a href="#onopen" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-private">
@@ -1209,7 +1228,7 @@ guess the song title by typing.</li>
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L248">src/client/room/RoomController.ts:248</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L258">src/client/room/RoomController.ts:258</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="picksong"><span>pick<wbr/>Song</span><a href="#picksong" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1251,7 +1270,7 @@ Currently only audio previews from Apple Music, SoundCloud and YT are allowed.</
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L684">src/client/room/RoomController.ts:684</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L708">src/client/room/RoomController.ts:708</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="playcountdownend"><span>play<wbr/>Countdown<wbr/>End</span><a href="#playcountdownend" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1262,7 +1281,7 @@ Currently only audio previews from Apple Music, SoundCloud and YT are allowed.</
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L523">src/client/room/RoomController.ts:523</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L535">src/client/room/RoomController.ts:535</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="playcountdownrunning"><span>play<wbr/>Countdown<wbr/>Running</span><a href="#playcountdownrunning" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1273,7 +1292,7 @@ Currently only audio previews from Apple Music, SoundCloud and YT are allowed.</
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L509">src/client/room/RoomController.ts:509</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L521">src/client/room/RoomController.ts:521</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="reconnect"><span>reconnect</span><a href="#reconnect" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1288,7 +1307,7 @@ Currently only audio previews from Apple Music, SoundCloud and YT are allowed.</
 <h4 class="tsd-anchor-link" id="see-6">See<a href="#see-6" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>reconnectWithOptions</p>
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L428">src/client/room/RoomController.ts:428</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L440">src/client/room/RoomController.ts:440</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="reconnectwithoptions"><span>reconnect<wbr/>With<wbr/>Options</span><a href="#reconnectwithoptions" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1308,7 +1327,7 @@ Currently only audio previews from Apple Music, SoundCloud and YT are allowed.</
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L437">src/client/room/RoomController.ts:437</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L449">src/client/room/RoomController.ts:449</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="registeronstatechangelistener"><span>register<wbr/>On<wbr/>State<wbr/>Change<wbr/>Listener</span><a href="#registeronstatechangelistener" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1326,7 +1345,7 @@ Currently only audio previews from Apple Music, SoundCloud and YT are allowed.</
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-symbol">()</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">void</span></h4><p>A function to unregister the listener.</p>
 <aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L482">src/client/room/RoomController.ts:482</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L494">src/client/room/RoomController.ts:494</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="removeplaylist"><span>remove<wbr/>Playlist</span><a href="#removeplaylist" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1343,7 +1362,7 @@ Currently only audio previews from Apple Music, SoundCloud and YT are allowed.</
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L707">src/client/room/RoomController.ts:707</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L731">src/client/room/RoomController.ts:731</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="returnto"><span>return<wbr/>To</span><a href="#returnto" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1360,7 +1379,18 @@ Currently only audio previews from Apple Music, SoundCloud and YT are allowed.</
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L696">src/client/room/RoomController.ts:696</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L720">src/client/room/RoomController.ts:720</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-private">
+<h3 class="tsd-anchor-link" id="runpingsendtimeout"><code class="tsd-tag">Private</code><span>run<wbr/>Ping<wbr/>Send<wbr/>Timeout</span><a href="#runpingsendtimeout" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-private">
+<li class="tsd-is-private">
+<div class="tsd-signature tsd-anchor-link" id="runpingsendtimeout-1"><span class="tsd-kind-call-signature">runPingSendTimeout</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#runpingsendtimeout-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><code class="tsd-tag">Private</code>
+<div class="tsd-comment tsd-typography"><p>Starts the ping send timeout which will send the ping after <a href="../variables/client_room_RoomController.PING_INTERVAL.html" class="tsd-kind-variable">PING_INTERVAL</a>.</p>
+</div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L574">src/client/room/RoomController.ts:574</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="selectanswer"><span>select<wbr/>Answer</span><a href="#selectanswer" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1377,7 +1407,7 @@ Currently only audio previews from Apple Music, SoundCloud and YT are allowed.</
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L661">src/client/room/RoomController.ts:661</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L685">src/client/room/RoomController.ts:685</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="selectanswertext"><span>select<wbr/>Answer<wbr/>Text</span><a href="#selectanswertext" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1394,7 +1424,7 @@ Currently only audio previews from Apple Music, SoundCloud and YT are allowed.</
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L672">src/client/room/RoomController.ts:672</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L696">src/client/room/RoomController.ts:696</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="sendconfig"><span>send<wbr/>Config</span><a href="#sendconfig" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1405,7 +1435,7 @@ Currently only audio previews from Apple Music, SoundCloud and YT are allowed.</
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L634">src/client/room/RoomController.ts:634</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L658">src/client/room/RoomController.ts:658</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-private">
 <h3 class="tsd-anchor-link" id="sendping"><code class="tsd-tag">Private</code><span>send<wbr/>Ping</span><a href="#sendping" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-private">
@@ -1416,7 +1446,7 @@ Currently only audio previews from Apple Music, SoundCloud and YT are allowed.</
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L583">src/client/room/RoomController.ts:583</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L600">src/client/room/RoomController.ts:600</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="startgame"><span>start<wbr/>Game</span><a href="#startgame" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1427,18 +1457,7 @@ Currently only audio previews from Apple Music, SoundCloud and YT are allowed.</
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L624">src/client/room/RoomController.ts:624</a></li></ul></aside></div></li></ul></section>
-<section class="tsd-panel tsd-member tsd-is-private">
-<h3 class="tsd-anchor-link" id="startpinginterval"><code class="tsd-tag">Private</code><span>start<wbr/>Ping<wbr/>Interval</span><a href="#startpinginterval" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<ul class="tsd-signatures tsd-is-private">
-<li class="tsd-is-private">
-<div class="tsd-signature tsd-anchor-link" id="startpinginterval-1"><span class="tsd-kind-call-signature">startPingInterval</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#startpinginterval-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description"><code class="tsd-tag">Private</code>
-<div class="tsd-comment tsd-typography"><p>Starts the ping interval if not running. Will send pings to the server every second.</p>
-</div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
-<ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L562">src/client/room/RoomController.ts:562</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L648">src/client/room/RoomController.ts:648</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-private">
 <h3 class="tsd-anchor-link" id="stopautoreconnect"><code class="tsd-tag">Private</code><span>stop<wbr/>Auto<wbr/>Reconnect</span><a href="#stopautoreconnect" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-private">
@@ -1449,18 +1468,7 @@ Currently only audio previews from Apple Music, SoundCloud and YT are allowed.</
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L551">src/client/room/RoomController.ts:551</a></li></ul></aside></div></li></ul></section>
-<section class="tsd-panel tsd-member tsd-is-private">
-<h3 class="tsd-anchor-link" id="stoppinginterval"><code class="tsd-tag">Private</code><span>stop<wbr/>Ping<wbr/>Interval</span><a href="#stoppinginterval" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<ul class="tsd-signatures tsd-is-private">
-<li class="tsd-is-private">
-<div class="tsd-signature tsd-anchor-link" id="stoppinginterval-1"><span class="tsd-kind-call-signature">stopPingInterval</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#stoppinginterval-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description"><code class="tsd-tag">Private</code>
-<div class="tsd-comment tsd-typography"><p>Stops ping interval if running.</p>
-</div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
-<ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L573">src/client/room/RoomController.ts:573</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L563">src/client/room/RoomController.ts:563</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="transferhost"><span>transfer<wbr/>Host</span><a href="#transferhost" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1477,7 +1485,7 @@ Currently only audio previews from Apple Music, SoundCloud and YT are allowed.</
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L614">src/client/room/RoomController.ts:614</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L638">src/client/room/RoomController.ts:638</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="unregisteronstatechangelistener"><span>unregister<wbr/>On<wbr/>State<wbr/>Change<wbr/>Listener</span><a href="#unregisteronstatechangelistener" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1494,7 +1502,7 @@ Currently only audio previews from Apple Music, SoundCloud and YT are allowed.</
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L491">src/client/room/RoomController.ts:491</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L503">src/client/room/RoomController.ts:503</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="updateusername"><span>update<wbr/>Username</span><a href="#updateusername" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -1511,7 +1519,7 @@ Currently only audio previews from Apple Music, SoundCloud and YT are allowed.</
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/f7464d77cca317dfff6c9e9ef530026f17a99f1b/src/client/room/RoomController.ts#L601">src/client/room/RoomController.ts:601</a></li></ul></aside></div></li></ul></section></section></details></div>
+<li>Defined in <a href="https://github.com/PocketMiner82/SongGuess/blob/7d3943f22c2756da8aa9c1c1916689f6dbc5a176/src/client/room/RoomController.ts#L625">src/client/room/RoomController.ts:625</a></li></ul></aside></div></li></ul></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
@@ -1531,11 +1539,11 @@ Currently only audio previews from Apple Music, SoundCloud and YT are allowed.</
 <details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Constructors"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Constructors</summary>
 <div><a href="#constructor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Constructor"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a></div></details>
 <details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Properties"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Properties</summary>
-<div><a href="#autoreconnecttimeout"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>auto<wbr/>Reconnect<wbr/>Timeout</span></a><a href="#config"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>config</span></a><a href="#currentpingms"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>current<wbr/>Ping<wbr/>Ms</span></a><a href="#destroying"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>destroying</span></a><a href="#filteredsongscount"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>filtered<wbr/>Songs<wbr/>Count</span></a><a href="#getcookies"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>get<wbr/>Cookies</span></a><a href="#host"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>host</span></a><a href="#pinginterval"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ping<wbr/>Interval</span></a><a href="#pingseq"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ping<wbr/>Seq</span></a><a href="#pingstart"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ping<wbr/>Start</span></a><a href="#playedsongs"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>played<wbr/>Songs</span></a><a href="#playlists"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>playlists</span></a><a href="#pongseq"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>pong<wbr/>Seq</span></a><a href="#questiondata"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>question<wbr/>Data</span></a><a href="#reconnecting"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>reconnecting</span></a><a href="#roomid"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>room<wbr/>ID</span></a><a href="#roomstate" class="tsd-is-private"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>room<wbr/>State</span></a><a href="#setcookies"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>set<wbr/>Cookies</span></a><a href="#setisready"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>set<wbr/>Is<wbr/>Ready</span></a><a href="#socket" class="tsd-is-private"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>socket</span></a><a href="#spectator"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>spectator</span></a><a href="#statechangeeventlisteners" class="tsd-is-private"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>state<wbr/>Change<wbr/>Event<wbr/>Listeners</span></a></div></details>
+<div><a href="#autoreconnecttimeout"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>auto<wbr/>Reconnect<wbr/>Timeout</span></a><a href="#config"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>config</span></a><a href="#currentpingms"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>current<wbr/>Ping<wbr/>Ms</span></a><a href="#destroying"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>destroying</span></a><a href="#filteredsongscount"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>filtered<wbr/>Songs<wbr/>Count</span></a><a href="#getcookies"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>get<wbr/>Cookies</span></a><a href="#host"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>host</span></a><a href="#pingsendtimeout"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ping<wbr/>Send<wbr/>Timeout</span></a><a href="#pingseq"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ping<wbr/>Seq</span></a><a href="#pingstart"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ping<wbr/>Start</span></a><a href="#pingtimeout"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ping<wbr/>Timeout</span></a><a href="#playedsongs"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>played<wbr/>Songs</span></a><a href="#playlists"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>playlists</span></a><a href="#pongseq"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>pong<wbr/>Seq</span></a><a href="#questiondata"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>question<wbr/>Data</span></a><a href="#reconnecting"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>reconnecting</span></a><a href="#roomid"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>room<wbr/>ID</span></a><a href="#roomstate" class="tsd-is-private"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>room<wbr/>State</span></a><a href="#setcookies"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>set<wbr/>Cookies</span></a><a href="#setisready"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>set<wbr/>Is<wbr/>Ready</span></a><a href="#socket" class="tsd-is-private"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>socket</span></a><a href="#spectator"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>spectator</span></a><a href="#statechangeeventlisteners" class="tsd-is-private"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>state<wbr/>Change<wbr/>Event<wbr/>Listeners</span></a></div></details>
 <details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Accessors"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Accessors</summary>
 <div><a href="#currentquestionpoints"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="../assets/icons.svg#icon-262144"></use></svg><span>current<wbr/>Question<wbr/>Points</span></a><a href="#ishost"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="../assets/icons.svg#icon-262144"></use></svg><span>is<wbr/>Host</span></a><a href="#playermessages"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="../assets/icons.svg#icon-262144"></use></svg><span>player<wbr/>Messages</span></a><a href="#players"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="../assets/icons.svg#icon-262144"></use></svg><span>players</span></a><a href="#spectatorplayermessages"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="../assets/icons.svg#icon-262144"></use></svg><span>spectator<wbr/>Player<wbr/>Messages</span></a><a href="#state"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="../assets/icons.svg#icon-262144"></use></svg><span>state</span></a><a href="#userid"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="../assets/icons.svg#icon-262144"></use></svg><span>user<wbr/>ID</span></a><a href="#username"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="../assets/icons.svg#icon-262144"></use></svg><span>username</span></a><a href="#uuid"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="../assets/icons.svg#icon-262144"></use></svg><span>uuid</span></a></div></details>
 <details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Methods</summary>
-<div><a href="#addplaylists"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>add<wbr/>Playlists</span></a><a href="#callonstatechange" class="tsd-is-private"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>call<wbr/>On<wbr/>State<wbr/>Change</span></a><a href="#checkcurrentquestionisbyuuid"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>check<wbr/>Current<wbr/>Question<wbr/>Is<wbr/>By<wbr/>UUID</span></a><a href="#cleanup"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>cleanup</span></a><a href="#destroy"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>destroy</span></a><a href="#generateplaylistsfile"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>generate<wbr/>Playlists<wbr/>File</span></a><a href="#handleautoreconnect" class="tsd-is-private"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>handle<wbr/>Auto<wbr/>Reconnect</span></a><a href="#handlemessage" class="tsd-is-private"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>handle<wbr/>Message</span></a><a href="#importplaylistsfromfile"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>import<wbr/>Playlists<wbr/>From<wbr/>File</span></a><a href="#onclose" class="tsd-is-private"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on<wbr/>Close</span></a><a href="#onerror" class="tsd-is-private"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on<wbr/>Error</span></a><a href="#onmessage" class="tsd-is-private"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on<wbr/>Message</span></a><a href="#onopen" class="tsd-is-private"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on<wbr/>Open</span></a><a href="#picksong"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>pick<wbr/>Song</span></a><a href="#playcountdownend"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>play<wbr/>Countdown<wbr/>End</span></a><a href="#playcountdownrunning"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>play<wbr/>Countdown<wbr/>Running</span></a><a href="#reconnect"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>reconnect</span></a><a href="#reconnectwithoptions"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>reconnect<wbr/>With<wbr/>Options</span></a><a href="#registeronstatechangelistener"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>register<wbr/>On<wbr/>State<wbr/>Change<wbr/>Listener</span></a><a href="#removeplaylist"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>remove<wbr/>Playlist</span></a><a href="#returnto"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>return<wbr/>To</span></a><a href="#selectanswer"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>select<wbr/>Answer</span></a><a href="#selectanswertext"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>select<wbr/>Answer<wbr/>Text</span></a><a href="#sendconfig"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>send<wbr/>Config</span></a><a href="#sendping" class="tsd-is-private"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>send<wbr/>Ping</span></a><a href="#startgame"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>start<wbr/>Game</span></a><a href="#startpinginterval" class="tsd-is-private"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>start<wbr/>Ping<wbr/>Interval</span></a><a href="#stopautoreconnect" class="tsd-is-private"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>stop<wbr/>Auto<wbr/>Reconnect</span></a><a href="#stoppinginterval" class="tsd-is-private"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>stop<wbr/>Ping<wbr/>Interval</span></a><a href="#transferhost"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>transfer<wbr/>Host</span></a><a href="#unregisteronstatechangelistener"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>unregister<wbr/>On<wbr/>State<wbr/>Change<wbr/>Listener</span></a><a href="#updateusername"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update<wbr/>Username</span></a></div></details></div></details></div>
+<div><a href="#addplaylists"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>add<wbr/>Playlists</span></a><a href="#callonstatechange" class="tsd-is-private"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>call<wbr/>On<wbr/>State<wbr/>Change</span></a><a href="#checkcurrentquestionisbyuuid"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>check<wbr/>Current<wbr/>Question<wbr/>Is<wbr/>By<wbr/>UUID</span></a><a href="#cleanup"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>cleanup</span></a><a href="#clearpingtimeouts" class="tsd-is-private"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>clear<wbr/>Ping<wbr/>Timeouts</span></a><a href="#destroy"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>destroy</span></a><a href="#generateplaylistsfile"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>generate<wbr/>Playlists<wbr/>File</span></a><a href="#handleautoreconnect" class="tsd-is-private"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>handle<wbr/>Auto<wbr/>Reconnect</span></a><a href="#handlemessage" class="tsd-is-private"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>handle<wbr/>Message</span></a><a href="#importplaylistsfromfile"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>import<wbr/>Playlists<wbr/>From<wbr/>File</span></a><a href="#onclose" class="tsd-is-private"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on<wbr/>Close</span></a><a href="#onerror" class="tsd-is-private"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on<wbr/>Error</span></a><a href="#onmessage" class="tsd-is-private"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on<wbr/>Message</span></a><a href="#onopen" class="tsd-is-private"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on<wbr/>Open</span></a><a href="#picksong"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>pick<wbr/>Song</span></a><a href="#playcountdownend"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>play<wbr/>Countdown<wbr/>End</span></a><a href="#playcountdownrunning"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>play<wbr/>Countdown<wbr/>Running</span></a><a href="#reconnect"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>reconnect</span></a><a href="#reconnectwithoptions"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>reconnect<wbr/>With<wbr/>Options</span></a><a href="#registeronstatechangelistener"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>register<wbr/>On<wbr/>State<wbr/>Change<wbr/>Listener</span></a><a href="#removeplaylist"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>remove<wbr/>Playlist</span></a><a href="#returnto"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>return<wbr/>To</span></a><a href="#runpingsendtimeout" class="tsd-is-private"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>run<wbr/>Ping<wbr/>Send<wbr/>Timeout</span></a><a href="#selectanswer"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>select<wbr/>Answer</span></a><a href="#selectanswertext"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>select<wbr/>Answer<wbr/>Text</span></a><a href="#sendconfig"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>send<wbr/>Config</span></a><a href="#sendping" class="tsd-is-private"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>send<wbr/>Ping</span></a><a href="#startgame"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>start<wbr/>Game</span></a><a href="#stopautoreconnect" class="tsd-is-private"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>stop<wbr/>Auto<wbr/>Reconnect</span></a><a href="#transferhost"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>transfer<wbr/>Host</span></a><a href="#unregisteronstatechangelistener"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>unregister<wbr/>On<wbr/>State<wbr/>Change<wbr/>Listener</span></a><a href="#updateusername"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update<wbr/>Username</span></a></div></details></div></details></div>
 <div class="site-menu">
 <nav class="tsd-navigation"><a href="../modules.html">SongGuess</a>
 <ul class="tsd-small-nested-navigation" id="tsd-nav-container">
