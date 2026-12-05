@@ -348,7 +348,7 @@ function AuthenticatedApp({ auth }: { auth: AuthData }) {
   );
 }
 
-export function AdminPage() {
+export default function AdminPage() {
   const [auth, setAuth] = useState<AuthData | null>(null);
 
   return (

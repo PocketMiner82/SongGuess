@@ -41,9 +41,9 @@ export abstract class Game implements IEventListener {
   questionStartTime: number = -1;
 
   /**
-   * The current game phase
+   * The current game phase.
    */
-  gamePhase: GamePhase = GamePhase.PICKING;
+  gamePhase: GamePhase = GamePhase.NOT_INITIALIZED;
 
   /**
    * The index of the current question. 0 based.
@@ -179,6 +179,7 @@ export abstract class Game implements IEventListener {
       case GamePhase.ANSWER:
       case GamePhase.PRE_SHOW_POINTS:
       case GamePhase.SHOW_POINTS:
+      case GamePhase.NOT_INITIALIZED:
         duration = 0;
         offset = 0;
         break;
@@ -300,7 +301,7 @@ export abstract class Game implements IEventListener {
         // start new round if no one added a question in the picking phase
         if (!this.currentQuestion) {
           this.questionTick = QUESTION_ROUND_START_TICK;
-          this.gamePhase = GamePhase.PICKING;
+          this.gamePhase = GamePhase.NOT_INITIALIZED;
           this.onTick();
           return;
         }
@@ -517,7 +518,7 @@ export abstract class Game implements IEventListener {
     this.room.server.logger.info("Resetting game to lobby state...");
 
     this.questionTick = QUESTION_ROUND_START_TICK;
-    this.gamePhase = GamePhase.PICKING;
+    this.gamePhase = GamePhase.NOT_INITIALIZED;
     this.currentQuestionIndex = -1;
     this.roundCurrent = 0;
     this.room.state = "lobby";

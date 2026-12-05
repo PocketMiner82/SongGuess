@@ -287,7 +287,7 @@ function ImportCSV() {
  * Main application component for transferring playlists to SongGuess.
  * Renders the UI with instructions and CSV import functionality.
  */
-export function TransferPlaylistPage() {
+export default function TransferPlaylistPage() {
   return (
     <div className="flex flex-col h-screen">
       <CookieConsent location="top" buttonText="I understand" overlay overlayClasses="bg-black/90!">

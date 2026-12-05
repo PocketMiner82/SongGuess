@@ -28,4 +28,9 @@ export enum GamePhase {
    * The phase where the points get actually shown.
    */
   SHOW_POINTS,
+
+  /**
+   * Game phase when the game is not yet initialized. MUST be the last entry.
+   */
+  NOT_INITIALIZED,
 }

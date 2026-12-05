@@ -13,7 +13,7 @@ import { fetchPostCreateRoom } from "./util/HTTPHelpers";
  * Main application component for the landing page.
  * Displays the SongGuess title and a button to create a new room.
  */
-export function MainPage() {
+export default function MainPage() {
   const [roomCreationRunning, setRoomCreationRunning] = useState(false);
   const navigate = useNavigate();
 
