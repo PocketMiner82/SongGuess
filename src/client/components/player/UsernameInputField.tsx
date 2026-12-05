@@ -51,7 +51,7 @@ export function UsernameInputField({ onEnd, requireEnter, showButtons }: { onEnd
         autoComplete="username"
         spellCheck={false}
         autoFocus={true}
-        maxLength={16}
+        maxLength={32}
         className={`text-lg bg-transparent border-b-2 border-gray-500 focus:outline-none w-full
                 ${usernameRegex.test(editedName ?? "")
       ? "focus:border-secondary"
