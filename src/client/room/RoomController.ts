@@ -41,6 +41,11 @@ import { QuestionData } from "./QuestionData";
 export const PING_INTERVAL = 1000;
 
 /**
+ * The timeout after a ping was sent and no answer was received, after which a reconnection is tried.
+ */
+export const PING_TIMEOUT = 3000;
+
+/**
  * Manages the connection and state of a room.
  */
 export class RoomController {
@@ -111,6 +116,13 @@ export class RoomController {
   };
 
   /**
+   * Gets the points for the current question or undefined if not available.
+   */
+  get currentQuestionPoints(): number | undefined {
+    return this.players.get(this.uuid)?.answerData?.questionPoints;
+  }
+
+  /**
    * Whether the current player is the host of the room.
    */
   get isHost(): boolean {
@@ -150,9 +162,14 @@ export class RoomController {
   playedSongs: Song[] = [];
 
   /**
-   * The interval of the ping function.
+   * The timeout after which a ping is considered lost (triggers reconnect).
    */
-  pingInterval?: number;
+  pingTimeout?: number;
+
+  /**
+   * The timeout after which a new ping is sent after a pong.
+   */
+  pingSendTimeout?: number;
 
   /**
    * The current ping sequence number.
@@ -178,6 +195,11 @@ export class RoomController {
    * Whether we are just spectating.
    */
   spectator: boolean = true;
+
+  /**
+   * Whether this instance is about to be destructed.
+   */
+  destroying: boolean = false;
 
   /**
    * Creates a new RoomController instance and initializes the socket connection.
@@ -234,6 +256,10 @@ export class RoomController {
    * Handles the "open" event of the socket connection.
    */
   private onOpen() {
+    if (this.destroying) {
+      return;
+    }
+
     console.log(`Connected to ${this.socket.room}`);
     if (this.reconnecting && this.autoReconnectTimeout) {
       toast.success("Reconnected successfully!");
@@ -245,7 +271,7 @@ export class RoomController {
     this.reconnecting = false;
     this.autoReconnectTimeout = null;
 
-    this.startPingInterval();
+    this.sendPing();
     this.setIsReady(true);
     this.autoReconnectTimeout = null;
   }
@@ -257,6 +283,10 @@ export class RoomController {
    */
   private onClose(ev: CloseEvent) {
     console.log(`Disconnected from ${this.socket.room} (${ev.code}):`, ev.reason);
+
+    if (this.destroying) {
+      return;
+    }
 
     // force hard reload when version is outdated
     if (ev.code === CLOSE_CODE_WRONG_VERSION) {
@@ -274,7 +304,7 @@ export class RoomController {
       this.handleAutoReconnect();
     }
 
-    this.cleanup(false);
+    this.cleanup();
   }
 
   /**
@@ -283,11 +313,15 @@ export class RoomController {
    * @param ev The ErrorEvent containing details about the error.
    */
   private onError(ev: ErrorEvent) {
+    if (this.destroying) {
+      return;
+    }
+
     console.error(`Disconnected from ${this.socket.room} due to:`, ev);
 
     this.handleAutoReconnect();
 
-    this.cleanup(false);
+    this.cleanup();
   }
 
   /**
@@ -296,6 +330,10 @@ export class RoomController {
    * @param ev The MessageEvent containing the server message.
    */
   private onMessage(ev: MessageEvent) {
+    if (this.destroying) {
+      return;
+    }
+
     // try to parse JSON
     let json: ReturnType<typeof JSON.parse>;
     try {
@@ -335,6 +373,8 @@ export class RoomController {
         this.currentPingMs = this.pingSeq !== this.pongSeq
           ? PING_INTERVAL
           : Math.round(performance.now() - this.pingStart);
+
+        this.runPingSendTimeout();
         break;
       case "confirmation":
         if (msg.error) {
@@ -425,16 +465,24 @@ export class RoomController {
 
   /**
    * Cleans up resources.
-   * @param closeSocket whether to also close the socket connection.
    */
-  public cleanup(closeSocket: boolean) {
-    //                                        CONNECTING or OPEN
-    if (closeSocket && this.socket.readyState <= WebSocket.OPEN) {
+  public cleanup() {
+    this.clearPingTimeouts();
+  }
+
+  /**
+   * Destroys this instance (prevents events (like onClose) to trigger).
+   */
+  public destroy() {
+    this.destroying = true;
+
+    if (this.socket.readyState === WebSocket.CONNECTING || this.socket.readyState === WebSocket.OPEN) {
       this.socket.close();
-      this.stopAutoReconnect();
     }
 
-    this.stopPingInterval();
+    this.cleanup();
+    this.stateChangeEventListeners = [];
+    this.stopAutoReconnect();
   }
 
   /**
@@ -471,6 +519,10 @@ export class RoomController {
    * Emits a countdown running event to be consumed by the audio player.
    */
   public playCountdownRunning() {
+    if (this.destroying) {
+      return;
+    }
+
     this.callOnStateChange({
       type: "audio_control",
       action: "play_countdown_running",
@@ -481,6 +533,10 @@ export class RoomController {
    * Emits a countdown end event to be consumed by the audio player.
    */
   public playCountdownEnd() {
+    if (this.destroying) {
+      return;
+    }
+
     this.callOnStateChange({
       type: "audio_control",
       action: "play_countdown_end",
@@ -512,13 +568,13 @@ export class RoomController {
   }
 
   /**
-   * Starts the ping interval if not running. Will send pings to the server every second.
+   * Starts the ping send timeout which will send the ping after {@link PING_INTERVAL}.
    * @private
    */
-  private startPingInterval() {
-    if (!this.pingInterval) {
-      this.pingInterval = window.setInterval(() => this.sendPing(), PING_INTERVAL);
-      this.sendPing();
+  private runPingSendTimeout() {
+    if (!this.pingSendTimeout) {
+      this.clearPingTimeouts();
+      this.pingSendTimeout = window.setTimeout(() => this.sendPing(), PING_INTERVAL);
     }
   }
 
@@ -526,10 +582,15 @@ export class RoomController {
    * Stops ping interval if running.
    * @private
    */
-  private stopPingInterval() {
-    if (this.pingInterval) {
-      window.clearInterval(this.pingInterval);
-      this.pingInterval = undefined;
+  private clearPingTimeouts() {
+    if (this.pingTimeout) {
+      window.clearInterval(this.pingTimeout);
+      this.pingTimeout = undefined;
+    }
+
+    if (this.pingSendTimeout) {
+      window.clearTimeout(this.pingSendTimeout);
+      this.pingSendTimeout = undefined;
     }
   }
 
@@ -537,16 +598,23 @@ export class RoomController {
    * Sends a ping with the current sequence number to the server and tracks the start timestamp.
    */
   private sendPing() {
-    if (this.pingSeq !== this.pongSeq) {
-      // server did not respond fast enough, calling handleMessage will set ping to max
-      this.handleMessage({ type: "pong", seq: this.pongSeq });
-    }
-
     this.pingStart = performance.now();
     this.socket.send(JSON.stringify({
       type: "ping",
       seq: ++this.pingSeq,
     } satisfies PingMessage));
+
+    this.pingSendTimeout = undefined;
+
+    this.pingTimeout = window.setTimeout(() => {
+      this.pingTimeout = undefined;
+
+      // server did not respond fast enough, calling handleMessage will set ping to max
+      this.handleMessage({ type: "pong", seq: this.pongSeq });
+
+      // try to reconnect
+      this.socket.close();
+    }, PING_TIMEOUT);
   }
 
   /**

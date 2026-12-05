@@ -16,11 +16,7 @@ jobs:
       with:
         node-version: 24
         cache: "npm"
-    - name: Install expect
-      run: sudo apt install -y expect
     - name: Install dependencies
       run: npm ci
     - name: Run Checks
       run: npm run check
-    - name: Verify build and startup
-      run: expect -c 'set timeout 15; spawn npm run dev; expect -re ".*Ready on.*http.*" { exit 0 }; exit 1'

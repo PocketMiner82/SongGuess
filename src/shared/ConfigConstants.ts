@@ -56,9 +56,24 @@ export const QUESTION_ROUND_PICK_PHASE_FIRST_WARNING_TICK = 30;
 export const QUESTION_ROUND_PICK_PHASE_CONTINUOUS_WARNING_TICK = 10;
 
 /**
- * The amount of ticks before and after a question is/was displayed.
+ * The amount of ticks before a question is displayed.
  */
-export const QUESTION_PADDING_TICKS = 5;
+export const QUESTION_PADDING_START_TICKS = 5;
+
+/**
+ * The amount of ticks after a question was displayed.
+ */
+export const QUESTION_PADDING_END_TICKS = 3;
+
+/**
+ * The amount of ticks to wait before showing the points animation.
+ */
+export const QUESTION_PADDING_SHOW_POINTS_ANIMATION_WAIT_TICKS = 1;
+
+/**
+ * The amount of ticks to show the points display after animation start.
+ */
+export const QUESTION_PADDING_SHOW_POINTS_TICKS = 4;
 
 /**
  * The maximum amount of time music can play (in seconds).

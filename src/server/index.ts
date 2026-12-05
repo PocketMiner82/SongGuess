@@ -15,16 +15,7 @@ export default {
       return stub.fetch(req);
     }
 
-    let resp = await routePartykitRequest(req, { ...env });
-
-    // if some url is requested without HTML extension, try adding it
-    if (!resp && !url.pathname.endsWith(".html")) {
-      try {
-        resp = await env.ASSETS.fetch(`${url.pathname}.html${url.search}`);
-      } catch { }
-    }
-
-    // redirect to main page, if requested site not found
-    return resp || Response.redirect(url.origin);
+    return await routePartykitRequest(req, { ...env })
+      || new Response("Not found", { status: 404 });
   },
 } satisfies ExportedHandler<Env>;
