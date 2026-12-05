@@ -1,3 +1,10 @@
+# [4.2.0-dev.2](https://github.com/PocketMiner82/SongGuess/compare/4.2.0-dev.1...4.2.0-dev.2) (2026-12-05)
+
+
+### Features
+
+* add sound effects when points are shown ([d46a4d1](https://github.com/PocketMiner82/SongGuess/commit/d46a4d1327e8a88b6baa8a5283f26bbe76f6de70))
+
 # [4.2.0-dev.1](https://github.com/PocketMiner82/SongGuess/compare/4.1.2-dev.4...4.2.0-dev.1) (2026-12-05)
 
 
