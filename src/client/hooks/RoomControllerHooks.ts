@@ -30,7 +30,7 @@ export function useRoomController(host: string, roomID: string, getCookies: Cook
   useEffect(() => {
     // cleanup logic for when the component unmounts or roomID changes
     return () => {
-      controllerRef.current?.cleanup(true);
+      controllerRef.current?.destroy();
       controllerRef.current = null;
     };
   }, [roomID]);
@@ -56,6 +56,13 @@ export const RoomContext = createContext<RoomController | null>(null);
 export function useControllerContext() {
   const controller = use(RoomContext);
   if (!controller)
-    throw new Error("useRoom must be used within RoomProvider");
+    throw new Error("useControllerContext must be used within RoomProvider");
   return controller;
+}
+
+/**
+ * Same as {@link useControllerContext} but also may return null if not within RoomProvider.
+ */
+export function useNullableControllerContext() {
+  return use(RoomContext);
 }

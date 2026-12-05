@@ -1,11 +1,9 @@
 import type { ICookieProps } from "../types/ICookieProps";
 import { useState } from "react";
-import { CookiesProvider, useCookies } from "react-cookie";
-import { createRoot } from "react-dom/client";
+import { useCookies } from "react-cookie";
 import { ModalContainer } from "react-modal-global";
 import { ConnectingScreen } from "./components/ConnectingScreen";
 import { RoomDisplay } from "./components/RoomDisplay";
-import { ToastDisplay } from "./components/ToastDisplay";
 import { AudioPlayerContext } from "./hooks/audio/AudioPlayerContext";
 import { useAudioPlayer } from "./hooks/audio/AudioPlayerHook";
 import { RoomContext, useRoomController } from "./hooks/RoomControllerHooks";
@@ -15,7 +13,7 @@ import { Modal } from "./Modal";
  * Main application component for the game room.
  * Manages room initialization, routing between game states, and global room providers.
  */
-export function App() {
+export default function RoomPage() {
   const roomID = new URLSearchParams(window.location.search).get("id") ?? "null";
   const [cookies, setCookie] = useCookies<
     "userID" | "userName" | "audioVolume" | "audioMuted",
@@ -42,6 +40,7 @@ export function App() {
     return <ConnectingScreen roomID={roomID} />;
   }
 
+  // TODO: find better solution for AudioPlayerContext, then move ModalContainer to main.tsx
   return (
     <RoomContext value={controller}>
       <AudioPlayerContext value={{ player, state: player.state }}>
@@ -51,20 +50,8 @@ export function App() {
             : <ConnectingScreen roomID={roomID} />
         }
 
-        <ToastDisplay />
         <ModalContainer controller={Modal} />
       </AudioPlayerContext>
     </RoomContext>
   );
 }
-
-createRoot(document.getElementById("app")!).render(
-  <CookiesProvider defaultSetOptions={{
-    path: "/",
-    maxAge: 60 * 60 * 24 * 365,
-    sameSite: "lax",
-  }}
-  >
-    <App />
-  </CookiesProvider>,
-);

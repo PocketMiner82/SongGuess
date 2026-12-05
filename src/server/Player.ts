@@ -310,7 +310,7 @@ export class Player implements PlayerMessage, IEventListener {
     const baseKeys = Object.keys(PlayerMessageSchema.shape);
 
     // only send full state when answer is already shown, otherwise remove it
-    if (this.room.game.gamePhase !== GamePhase.ANSWER && !forceFullMessage) {
+    if (this.room.game.gamePhase < GamePhase.ANSWER && !forceFullMessage) {
       baseKeys.splice(baseKeys.indexOf("answerData"), 1);
     }
 

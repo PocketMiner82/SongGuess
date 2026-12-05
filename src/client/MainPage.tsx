@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { CookieConsent } from "react-cookie-consent";
-import { createRoot } from "react-dom/client";
 import { ModalContainer } from "react-modal-global";
+import { useNavigate } from "react-router";
 import { toast } from "react-toastify";
 import { Button } from "./components/Button";
-import { ToastDisplay } from "./components/ToastDisplay";
 import { TopBar } from "./components/TopBar";
 import { Modal } from "./Modal";
 import { fetchPostCreateRoom } from "./util/HTTPHelpers";
@@ -14,8 +13,9 @@ import { fetchPostCreateRoom } from "./util/HTTPHelpers";
  * Main application component for the landing page.
  * Displays the SongGuess title and a button to create a new room.
  */
-export function App() {
+export default function MainPage() {
   const [roomCreationRunning, setRoomCreationRunning] = useState(false);
+  const navigate = useNavigate();
 
   /**
    * Handles room creation button click.
@@ -36,7 +36,7 @@ export function App() {
       return;
     }
 
-    window.location.href = `/room?id=${resp.roomID}`;
+    navigate(`/room?id=${resp.roomID}`);
   };
 
   return (
@@ -50,7 +50,7 @@ export function App() {
       <div className="flex items-center justify-center flex-1 p-4">
         <div className="m-auto justify-items-center text-center max-w-full">
           <Button
-            onClick={() => window.location.href = "/transferPlaylist"}
+            onClick={() => navigate("/transferPlaylist")}
             className="mb-4"
           >
             Transfer Playlist
@@ -73,11 +73,7 @@ export function App() {
         </div>
       </div>
 
-      <ToastDisplay />
-
       <ModalContainer controller={Modal} />
     </div>
   );
 }
-
-createRoot(document.getElementById("app")!).render(<App />);

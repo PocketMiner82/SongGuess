@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { usernameRegex } from "../../../schemas/ValidationRegexes";
 import { useControllerContext } from "../../hooks/RoomControllerHooks";
 import { useRoomControllerListener } from "../../hooks/RoomControllerListenerHooks";
@@ -20,12 +20,17 @@ export function UsernameInputField({ onEnd, requireEnter, showButtons }: { onEnd
   const [editedName, setEditedName] = useState(controller.username ?? "");
 
   useRoomControllerListener(controller, useCallback((msg) => {
-    if (msg?.type === "room_state" && controller.username !== undefined && controller.username !== controllerUsername) {
+    return msg?.type === "room_state" && controller.username !== undefined && controller.username !== controllerUsername;
+  }, [controller.username, controllerUsername]));
+
+  useEffect(() => {
+    if (controller.username !== undefined) {
+      // eslint-disable-next-line react/set-state-in-effect
       setControllerUsername(controller.username);
+      // eslint-disable-next-line react/set-state-in-effect
       setEditedName(controller.username);
     }
-    return false;
-  }, [controller.username, controllerUsername]));
+  }, [controller.username]);
 
   const handleNameUpdate = useCallback((spectator: boolean) => {
     if (editedName && usernameRegex.test(editedName)) {
@@ -46,7 +51,7 @@ export function UsernameInputField({ onEnd, requireEnter, showButtons }: { onEnd
         autoComplete="username"
         spellCheck={false}
         autoFocus={true}
-        maxLength={16}
+        maxLength={32}
         className={`text-lg bg-transparent border-b-2 border-gray-500 focus:outline-none w-full
                 ${usernameRegex.test(editedName ?? "")
       ? "focus:border-secondary"

@@ -1,6 +1,12 @@
 import type { RoomConfigMessage } from "../types/MessageTypes";
 import { RoomConfigMessageSchema } from "../schemas/SharedSchemas";
-import { QUESTION_PADDING_TICKS, QUESTION_ROUND_START_TICK } from "./ConfigConstants";
+import {
+  QUESTION_PADDING_END_TICKS,
+  QUESTION_PADDING_SHOW_POINTS_ANIMATION_WAIT_TICKS,
+  QUESTION_PADDING_SHOW_POINTS_TICKS,
+  QUESTION_PADDING_START_TICKS,
+  QUESTION_ROUND_START_TICK,
+} from "./ConfigConstants";
 
 
 export class BaseConfig implements RoomConfigMessage {
@@ -53,6 +59,13 @@ export class BaseConfig implements RoomConfigMessage {
   }
 
   /**
+   * The total amount of time a song plays (not just guess time).
+   */
+  public getAudioPlayTime(): number {
+    return this.timePerQuestion + QUESTION_PADDING_END_TICKS;
+  }
+
+  /**
    * The tick count when a question song was picked.
    */
   public getQuestionPickedSongTick(): number {
@@ -63,27 +76,34 @@ export class BaseConfig implements RoomConfigMessage {
    * The tick count when in answering phase.
    */
   public getQuestionAnsweringTick(): number {
-    return this.getQuestionPickedSongTick() + QUESTION_PADDING_TICKS;
+    return this.getQuestionPickedSongTick() + QUESTION_PADDING_START_TICKS;
   }
 
   /**
    * The tick count when the answer gets revealed.
    */
   public getQuestionShowAnswerTick(): number {
-    return this.getQuestionPickedSongTick() + this.timePerQuestion + QUESTION_PADDING_TICKS;
+    return this.getQuestionAnsweringTick() + this.timePerQuestion;
   }
 
   /**
-   * The tick count when the music fades out.
+   * The tick count when the points are shown and the music fades out.
    */
-  public getQuestionPauseMusicTick(): number {
-    return this.getQuestionPickedSongTick() + this.timePerQuestion + QUESTION_PADDING_TICKS * 2 - 1;
+  public getQuestionShowPointsTick(): number {
+    return this.getQuestionShowAnswerTick() + QUESTION_PADDING_END_TICKS;
+  }
+
+  /**
+   * The tick count where the animation of points should start.
+   */
+  public getQuestionShowPointsAnimationTick(): number {
+    return this.getQuestionShowPointsTick() + QUESTION_PADDING_SHOW_POINTS_ANIMATION_WAIT_TICKS;
   }
 
   /**
    * The tick count when a new round shall be started.
    */
   public getQuestionStartNextTick(): number {
-    return this.getQuestionPickedSongTick() + this.timePerQuestion + QUESTION_PADDING_TICKS * 2;
+    return this.getQuestionShowPointsAnimationTick() + QUESTION_PADDING_SHOW_POINTS_TICKS;
   }
 }

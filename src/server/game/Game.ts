@@ -16,7 +16,7 @@ import type { ValidRoom } from "../ValidRoom";
 import type { Question } from "./Question";
 import {
   QUESTION_MAX_POINTS,
-  QUESTION_PADDING_TICKS,
+  QUESTION_PADDING_START_TICKS,
   QUESTION_ROUND_START_TICK,
 } from "../../shared/ConfigConstants";
 import { GamePhase } from "../../shared/game/GamePhase";
@@ -41,9 +41,9 @@ export abstract class Game implements IEventListener {
   questionStartTime: number = -1;
 
   /**
-   * The current game phase
+   * The current game phase.
    */
-  gamePhase: GamePhase = GamePhase.PAUSE_MUSIC;
+  gamePhase: GamePhase = GamePhase.NOT_INITIALIZED;
 
   /**
    * The index of the current question. 0 based.
@@ -121,12 +121,6 @@ export abstract class Game implements IEventListener {
       return msgs;
     }
 
-    // directly return pause message if this is the end of the question and next question starts shortly...
-    if (this.gamePhase === GamePhase.PAUSE_MUSIC) {
-      msgs.push(this.getAudioControlMessage("pause"));
-      return msgs;
-    }
-
     const q = this.currentQuestion;
 
     // always send the current round message
@@ -134,6 +128,12 @@ export abstract class Game implements IEventListener {
 
     // also always send the progressbar message
     msgs.push(this.getProgressBarUpdateMessage());
+
+    // directly return pause message if this is the end of the question and next question starts shortly...
+    if (this.gamePhase >= GamePhase.PRE_SHOW_POINTS) {
+      msgs.push(this.getAudioControlMessage("pause"));
+      return msgs;
+    }
 
     if (q) {
       // also append previous audio control messages if requested
@@ -169,7 +169,7 @@ export abstract class Game implements IEventListener {
         offset = this.questionTick - QUESTION_ROUND_START_TICK - 1;
         break;
       case GamePhase.QUESTION:
-        duration = -QUESTION_PADDING_TICKS;
+        duration = -QUESTION_PADDING_START_TICKS;
         offset = this.questionTick - this.room.config.getQuestionPickedSongTick() - 1;
         break;
       case GamePhase.ANSWERING:
@@ -177,9 +177,11 @@ export abstract class Game implements IEventListener {
         offset = this.questionTick - this.room.config.getQuestionAnsweringTick() - 1;
         break;
       case GamePhase.ANSWER:
-      case GamePhase.PAUSE_MUSIC:
+      case GamePhase.PRE_SHOW_POINTS:
+      case GamePhase.SHOW_POINTS:
+      case GamePhase.NOT_INITIALIZED:
         duration = 0;
-        offset = this.questionTick - this.room.config.getQuestionShowAnswerTick() - 1;
+        offset = 0;
         break;
     }
 
@@ -299,7 +301,7 @@ export abstract class Game implements IEventListener {
         // start new round if no one added a question in the picking phase
         if (!this.currentQuestion) {
           this.questionTick = QUESTION_ROUND_START_TICK;
-          this.gamePhase = GamePhase.PAUSE_MUSIC;
+          this.gamePhase = GamePhase.NOT_INITIALIZED;
           this.onTick();
           return;
         }
@@ -317,14 +319,23 @@ export abstract class Game implements IEventListener {
       // show results of current question
       case this.room.config.getQuestionShowAnswerTick():
         this.gamePhase = GamePhase.ANSWER;
-        this.calculatePoints();
 
         this.room.broadcastRoomStateMessage();
         break;
 
-      // pause music to allow fade out
-      case this.room.config.getQuestionPauseMusicTick():
-        this.gamePhase = GamePhase.PAUSE_MUSIC;
+      // will open player view fullscreen on clients with animation
+      case this.room.config.getQuestionShowPointsTick():
+        this.gamePhase = GamePhase.PRE_SHOW_POINTS;
+
+        this.room.broadcastRoomStateMessage();
+        break;
+
+      // only then show the points
+      case this.room.config.getQuestionShowPointsAnimationTick():
+        this.gamePhase = GamePhase.SHOW_POINTS;
+        this.calculatePoints();
+
+        this.room.broadcastRoomStateMessage();
         break;
     }
 
@@ -507,7 +518,7 @@ export abstract class Game implements IEventListener {
     this.room.server.logger.info("Resetting game to lobby state...");
 
     this.questionTick = QUESTION_ROUND_START_TICK;
-    this.gamePhase = GamePhase.PAUSE_MUSIC;
+    this.gamePhase = GamePhase.NOT_INITIALIZED;
     this.currentQuestionIndex = -1;
     this.roundCurrent = 0;
     this.room.state = "lobby";

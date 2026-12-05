@@ -20,7 +20,17 @@ export enum GamePhase {
   ANSWER,
 
   /**
-   * Shortly before the next round starts, the music should get paused.
+   * The phase where the player view gets fullscreen and the music gets paused.
    */
-  PAUSE_MUSIC,
+  PRE_SHOW_POINTS,
+
+  /**
+   * The phase where the points get actually shown.
+   */
+  SHOW_POINTS,
+
+  /**
+   * Game phase when the game is not yet initialized. MUST be the last entry.
+   */
+  NOT_INITIALIZED,
 }

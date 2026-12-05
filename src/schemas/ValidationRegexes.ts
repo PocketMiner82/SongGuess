@@ -2,7 +2,7 @@
  * Regex of the allowed username characters + length restriction
  */
 // eslint-disable-next-line regexp/no-contradiction-with-assertion
-export const usernameRegex = /^(?! )(?!.* $)[\wäöüÄÖÜßẞ!"§$%&/(){}[\]=?*'#+|,.;:~@€µ´`<> -]{1,16}$/;
+export const usernameRegex = /^(?! )(?!.* $)[\wäöüÄÖÜßẞ!"§$%&/(){}[\]=?*'#+|,.;:~@€µ´`<> -]{1,32}$/;
 
 /**
  * Regular expression to validate that a URL starts with the apple music domain.

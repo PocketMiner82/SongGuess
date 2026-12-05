@@ -1,5 +1,6 @@
 {
-  "compatibility_date": "2026-05-30",
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "compatibility_date": "2026-08-04",
   "main": "src/server/index.ts",
   "name": "songguess",
   "migrations": [
@@ -21,19 +22,15 @@
     ]
   },
   "assets": {
-    "directory": "./public/",
+    "directory": "./dist/client",
     "binding": "ASSETS",
-    "not_found_handling": "404-page"
-  },
-  "build": {
-    "command": "npm run build"
+    "not_found_handling": "single-page-application"
   },
   "observability": {
     "enabled": true
   },
   "upload_source_maps": true,
   "compatibility_flags": [
-    "nodejs_compat_v2",
     "global_fetch_private_origin"
   ],
   "env": {
@@ -50,25 +47,19 @@
             "name": "SongGuessAPI"
           }
         ]
-      }
-    },
-    "localdev": {
-      "workers_dev": true,
-      "build": {
-        "command": "npm run build:localdev"
       },
-      "durable_objects": {
-        "bindings": [
-          {
-            "class_name": "SongGuessServer",
-            "name": "SongGuessServer"
-          },
-          {
-            "class_name": "SongGuessAPI",
-            "name": "SongGuessAPI"
-          }
-        ]
-      }
+      "assets": {
+        "directory": "./dist/client",
+        "binding": "ASSETS",
+        "not_found_handling": "single-page-application"
+      },
+      "observability": {
+        "enabled": true
+      },
+      "upload_source_maps": true,
+      "compatibility_flags": [
+        "global_fetch_private_origin"
+      ]
     }
   }
 }
